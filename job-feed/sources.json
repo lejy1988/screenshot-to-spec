@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "name": "Remotive",
+      "url": "https://remotive.com/api/remote-jobs",
+      "type": "remotive"
+    },
+    {
+      "name": "Arbeitnow",
+      "url": "https://www.arbeitnow.com/api/job-board-api",
+      "type": "arbeitnow"
+    }
+  ],
+  "keywords": [
+    "qa engineer",
+    "quality assurance",
+    "qa tester",
+    "software tester",
+    "test analyst",
+    "manual tester",
+    "automation tester",
+    "api tester",
+    "cypress",
+    "playwright"
+  ],
+  "country": "United Kingdom"
+}
