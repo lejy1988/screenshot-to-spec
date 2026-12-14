@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Keep fictional listings and pure filtering/statistics helpers in `src/lib/jobs.ts` so future feeds can replace the source without changing the UI.
-- Keep browser-local workspace state in `JobProvider`; read storage after mount and persist only after hydration to avoid SSR mismatches and overwrite races. No remote services are part of this version.
+- Keep demo listings, feed validation, and pure filtering/statistics helpers in `src/lib/jobs.ts`; live collection stays in `job-feed/collect.ts` and writes the static `public/jobs.json` feed.
+- Keep browser-local workspace state in `JobProvider`; read storage after mount and persist only after hydration to avoid SSR mismatches and overwrite races. Preserve unknown job IDs so tracking survives feed changes.
 - Use individual TanStack routes for workspace sections and URL search params for job filters so navigation and reload preserve a search.
 - Keep shared workspace layout and job cards in `src/components`; use semantic tokens in `src/styles.css` for the light workspace and navy sidebar.

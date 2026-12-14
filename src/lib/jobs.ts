@@ -24,6 +24,67 @@ export type Job = {
   tone: string;
   applicationUrl: string;
 };
+export type JobFeed = { source: string; generatedAt: string; jobs: Job[] };
+export function parseJobFeed(raw: unknown): JobFeed | null {
+  if (!raw || typeof raw !== "object") return null;
+  const feed = raw as Record<string, unknown>;
+  const rows = feed["jobs"];
+  if (
+    typeof feed["source"] !== "string" ||
+    typeof feed["generatedAt"] !== "string" ||
+    !Array.isArray(rows)
+  )
+    return null;
+  const parsed: Job[] = [];
+  for (const value of rows) {
+    if (!value || typeof value !== "object") return null;
+    const row = value as Record<string, unknown>;
+    const salary = row["salary"];
+    const salaryMax = row["salaryMax"];
+    const arrangement = row["arrangement"];
+    const level = row["level"];
+    if (
+      ![
+        "id",
+        "title",
+        "employer",
+        "initials",
+        "location",
+        "description",
+        "discovered",
+        "tone",
+        "applicationUrl",
+      ].every((key) => typeof row[key] === "string") ||
+      typeof row["score"] !== "number" ||
+      !Number.isFinite(row["score"]) ||
+      !Array.isArray(row["skills"]) ||
+      !row["skills"].every((skill) => typeof skill === "string") ||
+      !["Remote", "Hybrid", "Office"].includes(String(arrangement)) ||
+      !["Junior", "Mid-level", "Senior"].includes(String(level)) ||
+      !(salary === null || typeof salary === "number") ||
+      !(salaryMax === null || typeof salaryMax === "number")
+    )
+      return null;
+    parsed.push({
+      id: String(row["id"]),
+      title: String(row["title"]),
+      employer: String(row["employer"]),
+      initials: String(row["initials"]),
+      location: String(row["location"]),
+      arrangement: arrangement as Job["arrangement"],
+      level: level as Job["level"],
+      salary: salary as number | null,
+      salaryMax: salaryMax as number | null,
+      description: String(row["description"]),
+      discovered: String(row["discovered"]),
+      score: Number(row["score"]),
+      skills: row["skills"] as string[],
+      tone: String(row["tone"]),
+      applicationUrl: String(row["applicationUrl"]),
+    });
+  }
+  return { source: feed["source"], generatedAt: feed["generatedAt"], jobs: parsed };
+}
 export type JobState = { saved: boolean; status: Status; notes: string };
 export type SavedState = Record<string, JobState>;
 export type Filters = {
@@ -249,16 +310,15 @@ export function parseState(raw: string | null): SavedState {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return base;
-    for (const job of jobs) {
-      const v = (parsed as Record<string, unknown>)[job.id];
-      if (v && typeof v === "object") {
-        const row = v as Record<string, unknown>;
+    for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (value && typeof value === "object") {
+        const row = value as Record<string, unknown>;
         if (
           typeof row["saved"] === "boolean" &&
           typeof row["notes"] === "string" &&
           statuses.includes(row["status"] as Status)
         )
-          base[job.id] = {
+          base[id] = {
             saved: row["saved"],
             notes: row["notes"],
             status: row["status"] as Status,
@@ -288,15 +348,15 @@ export function filterJobs(list: Job[], filters: Filters): Job[] {
         : b.score - a.score,
   );
 }
-export function metrics(state: SavedState) {
+export function metrics(state: SavedState, list: Job[] = jobs) {
   return {
-    total: jobs.length,
-    new: jobs.filter((j) => state[j.id]?.status === "New").length,
-    saved: jobs.filter((j) => state[j.id]?.saved).length,
-    applied: jobs.filter((j) =>
+    total: list.length,
+    new: list.filter((j) => (state[j.id]?.status ?? "New") === "New").length,
+    saved: list.filter((j) => state[j.id]?.saved).length,
+    applied: list.filter((j) =>
       ["Applied", "Interview", "Rejected", "Closed"].includes(state[j.id]?.status ?? "New"),
     ).length,
-    remote: jobs.filter((j) => j.arrangement === "Remote").length,
+    remote: list.filter((j) => j.arrangement === "Remote").length,
   };
 }
 export function salaryLabel(job: Job) {
@@ -306,7 +366,7 @@ export function salaryLabel(job: Job) {
 }
 export function pageHead(title: string) {
   const description =
-    "Your personal UK software testing and quality assurance job-search dashboard. Demonstration data only.";
+    "Your personal UK software testing and quality assurance job-search dashboard. Live Arbeitnow UK listings with a clearly labelled demonstration fallback.";
   return {
     meta: [
       { title: `${title} · QA Jobs Radar` },

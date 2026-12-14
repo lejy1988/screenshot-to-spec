@@ -1,17 +1,34 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { initialState, parseState, type SavedState, type JobState } from "@/lib/jobs";
+import {
+  initialState,
+  jobs as demoJobs,
+  parseJobFeed,
+  parseState,
+  type Job,
+  type SavedState,
+  type JobState,
+} from "@/lib/jobs";
+
 const KEY = "qa-jobs-radar-v1";
+type FeedStatus = "loading" | "live" | "fallback";
+type Feed = { status: FeedStatus; source: string; generatedAt: string };
 const JobContext = createContext<{
   state: SavedState;
+  listings: Job[];
+  feed: Feed;
   ready: boolean;
   error: string;
   update: (id: string, patch: Partial<JobState>) => void;
   reset: () => void;
 } | null>(null);
+
 export function JobProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(initialState);
+  const [listings, setListings] = useState<Job[]>(demoJobs);
+  const [feed, setFeed] = useState<Feed>({ status: "loading", source: "", generatedAt: "" });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+
   useEffect(() => {
     try {
       setState(parseState(localStorage.getItem(KEY)));
@@ -20,6 +37,29 @@ export function JobProvider({ children }: { children: ReactNode }) {
     }
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadFeed() {
+      try {
+        const response = await fetch("/jobs.json", {
+          cache: "no-cache",
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Job feed unavailable");
+        const parsed = parseJobFeed(await response.json());
+        if (!parsed) throw new Error("Invalid job feed");
+        setListings(parsed.jobs);
+        setFeed({ status: "live", source: parsed.source, generatedAt: parsed.generatedAt });
+      } catch {
+        if (!controller.signal.aborted)
+          setFeed({ status: "fallback", source: "", generatedAt: "" });
+      }
+    }
+    void loadFeed();
+    return () => controller.abort();
+  }, []);
+
   useEffect(() => {
     if (ready)
       try {
@@ -30,19 +70,30 @@ export function JobProvider({ children }: { children: ReactNode }) {
         );
       }
   }, [state, ready]);
+
   const update = (id: string, patch: Partial<JobState>) =>
     setState((prev) => ({
       ...prev,
       [id]: { ...(prev[id] ?? { saved: false, status: "New", notes: "" }), ...patch },
     }));
+
   return (
     <JobContext.Provider
-      value={{ state, ready, error, update, reset: () => setState(initialState()) }}
+      value={{
+        state,
+        listings,
+        feed,
+        ready,
+        error,
+        update,
+        reset: () => setState(feed.status === "live" ? {} : initialState()),
+      }}
     >
       {children}
     </JobContext.Provider>
   );
 }
+
 export function useJobs() {
   const ctx = useContext(JobContext);
   if (!ctx) throw new Error("JobProvider missing");

@@ -26,8 +26,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const { state, ready, error } = useJobs();
-  const count = metrics(state);
+  const { state, listings, feed, ready, error } = useJobs();
+  const count = metrics(state, listings);
   const current = nav.find((n) => n.to === pathname)?.label ?? "Dashboard";
   return (
     <div className={`app-shell ${collapsed ? "is-collapsed" : ""}`}>
@@ -116,7 +116,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="topbar-right">
             <span className="demo-pill">
               <span />
-              Demo workspace
+              {feed.status === "live"
+                ? "Live job feed"
+                : feed.status === "loading"
+                  ? "Checking job feed"
+                  : "Demo workspace"}
             </span>
             <span className="top-avatar">Y</span>
           </div>

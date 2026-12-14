@@ -5,18 +5,17 @@
       "url": "https://www.arbeitnow.co.uk/api/job-board-api",
       "type": "arbeitnow",
       "frequency": "every_2_hours"
-    },
-    {
-      "name": "Remotive",
-      "url": "https://remotive.com/api/remote-jobs",
-      "type": "remotive",
-      "frequency": "four_times_daily"
     }
   ],
   "keywords": [
+    "qa",
     "qa engineer",
     "quality assurance",
+    "quality engineer",
     "qa tester",
+    "tester",
+    "test engineer",
+    "sdet",
     "software tester",
     "test analyst",
     "manual tester",

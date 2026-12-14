@@ -44,6 +44,17 @@ describe("Workspace persistence and tracking", () => {
     state["1"] = { saved: true, status: "Interested", notes: "Ask about API testing" };
     expect(parseState(JSON.stringify(state))["1"]).toEqual(state["1"]);
   });
+  it("retains live job IDs that are not in the demo listings", () => {
+    const state = initialState();
+    state["arbeitnow:qa-edinburgh-123"] = {
+      saved: true,
+      status: "Interview",
+      notes: "Prepare API testing examples",
+    };
+    expect(parseState(JSON.stringify(state))["arbeitnow:qa-edinburgh-123"]).toEqual(
+      state["arbeitnow:qa-edinburgh-123"],
+    );
+  });
   for (const status of statuses)
     it(`persists ${status} status`, () => {
       const state = initialState();
@@ -63,5 +74,8 @@ describe("Workspace persistence and tracking", () => {
     const state = initialState();
     state["1"] = { saved: true, status: "Applied", notes: "" };
     expect(metrics(state)).toEqual({ total: 12, new: 7, saved: 4, applied: 4, remote: 5 });
+  });
+  it("takes new live jobs into account before their first interaction", () => {
+    expect(metrics({}, [jobs[0]!])).toEqual({ total: 1, new: 1, saved: 0, applied: 0, remote: 0 });
   });
 });

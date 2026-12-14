@@ -14,7 +14,7 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
-import { jobs, metrics, pageHead, statuses } from "@/lib/jobs";
+import { metrics, pageHead, statuses } from "@/lib/jobs";
 import { useJobs } from "@/components/job-provider";
 import { JobCard } from "@/components/job-card";
 export const Route = createFileRoute("/")({
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 function Dashboard() {
-  const { state } = useJobs();
-  const m = metrics(state);
+  const { state, listings, feed } = useJobs();
+  const m = metrics(state, listings);
   const stats = [
     {
       label: "Total jobs",
@@ -84,10 +84,19 @@ function Dashboard() {
       <div className="demo-notice">
         <Info size={18} />
         <div>
-          <strong>A preview of what’s possible.</strong> You’re exploring demonstration jobs, not
-          live vacancies.
+          {feed.status === "live" ? (
+            <>
+              <strong>Live UK QA vacancies.</strong> Discovered through {feed.source}; check the
+              original listing before applying.
+            </>
+          ) : (
+            <>
+              <strong>A preview of what’s possible.</strong> You’re exploring demonstration jobs,
+              not live vacancies.
+            </>
+          )}
         </div>
-        <span className="notice-label">DEMO DATA</span>
+        <span className="notice-label">{feed.status === "live" ? "LIVE FEED" : "DEMO DATA"}</span>
       </div>
       <section aria-label="Job search statistics" className="stats-grid">
         {stats.map((s) => (
@@ -122,7 +131,7 @@ function Dashboard() {
           <div className="section-heading">
             <div>
               <h2>
-                On your radar <span className="count-chip">{jobs.length}</span>
+                On your radar <span className="count-chip">{listings.length}</span>
               </h2>
               <p>Promising matches for your next move.</p>
             </div>
@@ -138,12 +147,13 @@ function Dashboard() {
             <span>Sorted by relevance</span>
           </div>
           <div className="job-list">
-            {jobs.slice(0, 4).map((j) => (
+            {listings.slice(0, 4).map((j) => (
               <JobCard job={j} key={j.id} />
             ))}
           </div>
           <Link className="browse-more" to="/find-jobs">
-            Explore all {jobs.length} opportunities <ArrowRight size={16} />
+            Explore all {listings.length} {listings.length === 1 ? "opportunity" : "opportunities"}{" "}
+            <ArrowRight size={16} />
           </Link>
         </section>
         <aside className="dashboard-aside">
@@ -165,7 +175,7 @@ function Dashboard() {
                   key={s}
                   className={`pipeline-segment status-${s.toLowerCase()}`}
                   style={{
-                    flex: Math.max(0.5, jobs.filter((j) => state[j.id]?.status === s).length),
+                    flex: Math.max(0.5, listings.filter((j) => (state[j.id]?.status ?? "New") === s).length),
                   }}
                 />
               ))}
@@ -179,7 +189,7 @@ function Dashboard() {
                 >
                   <span className={`status-dot status-${s.toLowerCase()}`} />
                   <span>{s === "New" ? "To explore" : s}</span>
-                  <strong>{jobs.filter((j) => state[j.id]?.status === s).length}</strong>
+                  <strong>{listings.filter((j) => (state[j.id]?.status ?? "New") === s).length}</strong>
                 </Link>
               ))}
             </div>

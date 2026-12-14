@@ -8,7 +8,7 @@ import {
   Info,
   ArrowUpRight,
 } from "lucide-react";
-import { jobs, filterJobs, statuses, type Filters } from "@/lib/jobs";
+import { filterJobs, statuses, type Filters } from "@/lib/jobs";
 import { useJobs } from "./job-provider";
 import { JobCard } from "./job-card";
 export function validateJobSearch(raw: Record<string, unknown>): Filters & { status?: string } {
@@ -28,7 +28,7 @@ export function validateJobSearch(raw: Record<string, unknown>): Filters & { sta
   return result;
 }
 export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }) {
-  const { state } = useJobs();
+  const { state, listings, feed } = useJobs();
   const search = useSearch({ strict: false }) as Filters & { status?: string };
   const navigate = useNavigate();
   const setFilter = (key: string, value: string) =>
@@ -37,11 +37,11 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
       search: (prev: Record<string, unknown>) => ({ ...prev, [key]: value || undefined }),
       replace: true,
     });
-  const base = jobs.filter((j) =>
+  const base = listings.filter((j) =>
     mode === "saved"
       ? state[j.id]?.saved
       : mode === "applications"
-        ? state[j.id]?.status !== "New"
+        ? (state[j.id]?.status ?? "New") !== "New"
         : true,
   );
   const results = filterJobs(base, search).filter(
@@ -87,9 +87,19 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
       <div className="demo-notice">
         <Info size={18} />
         <div>
-          <strong>Demonstration data only.</strong> These illustrative jobs are not real vacancies.
+          {feed.status === "live" ? (
+            <>
+              <strong>Live vacancies from {feed.source}.</strong> Check the original listing before
+              applying.
+            </>
+          ) : (
+            <>
+              <strong>Demonstration data only.</strong> These illustrative jobs are not real
+              vacancies.
+            </>
+          )}
         </div>
-        <span className="notice-label">DEMO DATA</span>
+        <span className="notice-label">{feed.status === "live" ? "LIVE FEED" : "DEMO DATA"}</span>
       </div>
       <section className="filter-panel" aria-label="Job filters">
         <div className="search-field">
@@ -197,11 +207,15 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
         <h2>
           {results.length}{" "}
           {mode === "saved"
-            ? "saved jobs"
+            ? `saved ${results.length === 1 ? "job" : "jobs"}`
             : mode === "applications"
-              ? "tracked jobs"
-              : "opportunities"}
-          <span className="results-subtitle"> · Demonstration listings</span>
+              ? `tracked ${results.length === 1 ? "job" : "jobs"}`
+              : results.length === 1
+                ? "opportunity"
+                : "opportunities"}
+          <span className="results-subtitle">
+            {feed.status === "live" ? " · Live Arbeitnow UK listings" : " · Demonstration listings"}
+          </span>
         </h2>
         <label>
           Sort by{" "}

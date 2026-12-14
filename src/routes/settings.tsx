@@ -8,7 +8,7 @@ export const Route = createFileRoute("/settings")({
   component: Settings,
 });
 function Settings() {
-  const { reset, error } = useJobs();
+  const { reset, error, feed } = useJobs();
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
   return (
@@ -52,19 +52,27 @@ function Settings() {
               <ShieldCheck size={20} />
             </span>
             <div>
-              <h2>Private by design</h2>
-              <p>No sign-in. No connected services.</p>
+              <h2>Free job discovery</h2>
+              <p>Arbeitnow UK · no API key.</p>
             </div>
           </div>
           <p>
-            No accounts, job feeds, AI services, or automated searches are connected. The dashboard
-            works entirely with local interactions.
+            Public vacancies come from Arbeitnow UK. The included GitHub Actions workflow is
+            scheduled every two hours; no database, account, or paid service is needed.
           </p>
           <div className="detail-demo">
             <Info size={16} />
-            All employers, listings, and starting tracking entries are fictional demonstration data.
-            Application links open example.com.
+            Live listings link to the original vacancy on{" "}
+            <a href="https://www.arbeitnow.co.uk/" target="_blank" rel="noopener noreferrer">
+              Arbeitnow UK
+            </a>
+            . Clearly marked demo jobs are used only if the feed cannot load.
           </div>
+          {feed.status === "live" && (
+            <p className="muted-text">
+              Feed generated {new Date(feed.generatedAt).toLocaleString("en-GB")}.
+            </p>
+          )}
         </section>
         <section className="panel settings-panel reset-panel">
           <div className="settings-heading">
@@ -72,13 +80,14 @@ function Settings() {
               <RotateCcw size={20} />
             </span>
             <div>
-              <h2>Reset demo workspace</h2>
+              <h2>Reset workspace</h2>
               <p>Make a fresh start.</p>
             </div>
           </div>
           <p>
-            Restore the original demo favourites and statuses. All of your personal notes and
-            tracking changes will be removed from this browser.
+            {feed.status === "live"
+              ? "Clear your saved jobs, personal notes, and tracking changes. Every live vacancy will return to New."
+              : "Restore the original demo favourites and statuses. All of your personal notes and tracking changes will be removed from this browser."}
           </p>
           {confirm ? (
             <div className="reset-confirm">
@@ -116,7 +125,9 @@ function Settings() {
           {done && (
             <p role="status" className="settings-status">
               <Check size={16} />
-              Your demo workspace has been restored.
+              {feed.status === "live"
+                ? "Your live-job workspace has been reset."
+                : "Your demo workspace has been restored."}
             </p>
           )}
         </section>

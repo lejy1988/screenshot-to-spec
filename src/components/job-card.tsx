@@ -13,7 +13,7 @@ import { statuses, salaryLabel, type Job } from "@/lib/jobs";
 import { useJobs } from "./job-provider";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 export function JobCard({ job }: { job: Job }) {
-  const { state, update, ready } = useJobs();
+  const { state, update, ready, feed } = useJobs();
   const item = state[job.id] ?? { saved: false, status: "New", notes: "" };
   const [open, setOpen] = useState(false);
   return (
@@ -29,7 +29,7 @@ export function JobCard({ job }: { job: Job }) {
           </div>
           <span className="match-badge">
             <span />
-            {job.score}% match
+            {job.score}% relevance
           </span>
           <button
             disabled={!ready}
@@ -86,7 +86,11 @@ export function JobCard({ job }: { job: Job }) {
           <DialogDescription>
             {job.employer} · {job.location}
           </DialogDescription>
-          <div className="detail-demo">Demonstration listing — not a real vacancy.</div>
+          <div className="detail-demo">
+            {feed.status === "live"
+              ? `Live vacancy discovered through ${feed.source}.`
+              : "Demonstration listing — not a real vacancy."}
+          </div>
           <div className="detail-facts">
             <span>{salaryLabel(job)}</span>
             <span>{job.arrangement}</span>
@@ -138,11 +142,14 @@ export function JobCard({ job }: { job: Job }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Demo application link <ExternalLink size={15} />
+              {feed.status === "live" ? "View original vacancy" : "Demo application link"}{" "}
+              <ExternalLink size={15} />
             </a>
           </div>
           <p className="demo-link-note">
-            Opens example.com only. No real application can be submitted.
+            {feed.status === "live"
+              ? "Opens the original vacancy on Arbeitnow UK in a new tab."
+              : "Opens example.com only. No real application can be submitted."}
           </p>
         </DialogContent>
       </Dialog>
