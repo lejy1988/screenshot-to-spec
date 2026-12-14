@@ -10,6 +10,8 @@ import {
 } from "@/lib/jobs";
 
 const KEY = "qa-jobs-radar-v1";
+const LIVE_FEED_URL =
+  "https://raw.githubusercontent.com/lejy1988/screenshot-to-spec/main/public/jobs.json";
 type FeedStatus = "loading" | "live" | "fallback";
 type Feed = { status: FeedStatus; source: string; generatedAt: string };
 const JobContext = createContext<{
@@ -40,15 +42,19 @@ export function JobProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const controller = new AbortController();
+    async function readFeed(url: string) {
+      const response = await fetch(url, {
+        cache: "no-cache",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("Job feed unavailable");
+      const parsed = parseJobFeed(await response.json());
+      if (!parsed) throw new Error("Invalid job feed");
+      return parsed;
+    }
     async function loadFeed() {
       try {
-        const response = await fetch("/jobs.json", {
-          cache: "no-cache",
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error("Job feed unavailable");
-        const parsed = parseJobFeed(await response.json());
-        if (!parsed) throw new Error("Invalid job feed");
+        const parsed = await readFeed(LIVE_FEED_URL).catch(() => readFeed("/jobs.json"));
         setListings(parsed.jobs);
         setFeed({ status: "live", source: parsed.source, generatedAt: parsed.generatedAt });
       } catch {
