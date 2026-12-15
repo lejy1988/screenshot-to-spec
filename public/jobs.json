@@ -1,26 +1,28 @@
 {
   "source": "Arbeitnow UK",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-14T11:50:38.589Z",
+  "generatedAt": "2026-12-15T09:13:16.817Z",
   "jobs": [
     {
-      "id": "arbeitnow:senior-lead-qa-engineer-bath-265589",
-      "title": "Senior Lead QA Engineer",
-      "employer": "Lovehoney Group",
-      "initials": "LG",
-      "location": "Bath",
-      "arrangement": "Office",
-      "level": "Senior",
+      "id": "arbeitnow:qa-engineer-london-188113",
+      "title": "QA Engineer",
+      "employer": "Inspiring Teachers",
+      "initials": "IT",
+      "location": "London",
+      "arrangement": "Remote",
+      "level": "Mid-level",
       "salary": null,
       "salaryMax": null,
-      "description": "Lovehoney Group is the world’s leading sexual wellbeing company, with the mission to elevate pleasure through innovative technologies, a data-driven approach, and foster creative and fresh perspectives on intimacy. We offer exciting brands with innovative, high-quality sex toys, lingerie, and accessories in a streamlined online shopping experience. At Lovehoney, we employ over 800 passionate and progressive individuals across 11 global offices, each person contributing a unique blend of talents to our diverse workforce. We are proud to be a company that thrives by doing things differently, challenging expectations and stereotypes while making a positive impact on our customers’ lives. Join…",
-      "discovered": "2026-12-13",
-      "score": 75,
+      "description": "Inspiring Teachers is an education nonprofit. We run a monorepo powering a mobile app, dashboard, and sync system backed by Postgres. Our teachers and field staff mostly run on cheap Android phones and sometimes iOS. We’ve taken a pragmatic approach to QA, so things have only been caught if someone happens to be looking. We want someone to own quality properly, find what's broken, and make sure it actually gets fixed before it reaches a school. This is a hands-on QA role first. Most of the day is manual testing done well, whole user flows, edge cases, regression before a release, checking the built screens against the designs, across the devices and OS versions our users actually have. What…",
+      "discovered": "2026-12-14",
+      "score": 80,
       "skills": [
-        "70.7. Tech - Architecture"
+        "Remote",
+        "Quality Assurance",
+        "Inspection"
       ],
       "tone": "blue",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/lovehoney-group/senior-lead-qa-engineer-bath-265589"
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/inspiring-teachers/qa-engineer-london-188113"
     }
   ]
 }
