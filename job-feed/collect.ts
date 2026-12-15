@@ -15,10 +15,24 @@ export type ArbeitnowJob = {
   created_at: number;
 };
 
-type Sources = {
-  sources: Array<{ name: string; url: string; type: string }>;
-  keywords: string[];
+export type JobicyJob = {
+  id: string | number;
+  jobTitle: string;
+  companyName: string;
+  jobGeo: string;
+  jobDescription: string;
+  url: string;
+  pubDate: string;
+  jobIndustry?: string[];
+  jobLevel?: string;
+  salaryMin?: unknown;
+  salaryMax?: unknown;
+  salaryCurrency?: unknown;
 };
+
+export type JobicyCollectedJob = Job & { salaryCurrency: string | null };
+type Source = { name: string; url: string; type: string };
+type Sources = { sources: Source[]; keywords: string[] };
 
 const MAX_PAGES = 5;
 const tones = ["violet", "teal", "blue", "amber"];

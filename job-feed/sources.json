@@ -5,6 +5,12 @@
       "url": "https://www.arbeitnow.co.uk/api/job-board-api",
       "type": "arbeitnow",
       "frequency": "every_2_hours"
+    },
+    {
+      "name": "Jobicy QA",
+      "url": "https://jobicy.com/api/v2/remote-jobs?count=50&industry=qa",
+      "type": "jobicy",
+      "frequency": "every_2_hours"
     }
   ],
   "keywords": [
