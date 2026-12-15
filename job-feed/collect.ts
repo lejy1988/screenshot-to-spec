@@ -23,7 +23,12 @@ type Sources = {
 const MAX_PAGES = 5;
 const tones = ["violet", "teal", "blue", "amber"];
 const ukLocation =
-  /\b(uk|u\.k\.|united kingdom|great britain|england|scotland|wales|northern ireland|london|bath|birmingham|bristol|cambridge|cardiff|edinburgh|glasgow|leeds|liverpool|manchester|newcastle|nottingham|oxford|sheffield|belfast|dundee|aberdeen|inverness)\b/i;
+  /\b(uk|u\.k\.|united kingdom|great britain|england|scotland|wales|northern ireland|london|bath|birmingham|bristol|cambridge|cardiff|edinburgh|glasgow|leeds|liverpool|manchester|newcastle|nottingham|oxford|sheffield|belfast|dundee|aberdeen|inverness|stirling|perth)\b/i;
+const seniorTitle =
+  /\b(senior|sr\.?|lead|principal|head|director|manager|management|staff|architect)\b/i;
+const juniorTitle = /\b(junior|jr\.?|graduate|associate|trainee|entry[- ]level)\b/i;
+const scotlandLocation =
+  /\b(scotland|edinburgh|glasgow|dundee|aberdeen|inverness|stirling|perth)\b/i;
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -64,7 +69,12 @@ export function cleanText(html: string) {
 }
 
 export function isRelevantJob(job: ArbeitnowJob, keywords: string[]) {
-  if (/\b(design for test|qpu|semiconductor|hardware|electronics|electrical|mechanical)\b/i.test(job.title))
+  if (seniorTitle.test(cleanText(job.title))) return false;
+  if (
+    /\b(design for test|qpu|semiconductor|hardware|electronics|electrical|mechanical)\b/i.test(
+      job.title,
+    )
+  )
     return false;
   const searchable = [job.title, ...job.tags].join(" ");
   return keywords.some((keyword) =>
@@ -73,8 +83,16 @@ export function isRelevantJob(job: ArbeitnowJob, keywords: string[]) {
 }
 
 export function isUkJob(job: ArbeitnowJob) {
-  // Arbeitnow UK supplies UK vacancies. Remote roles may not name a UK location.
-  return job.remote || !job.location.trim() || ukLocation.test(job.location);
+  const location = cleanText(job.location);
+  // A remote flag alone does not make a named overseas location UK-eligible.
+  if (/\b(australia|new zealand)\b/i.test(location)) return false;
+  if (ukLocation.test(location)) return true;
+  // The UK source may leave a location blank or label it only as remote.
+  return (
+    location
+      .replace(/\b(remote|home[- ]based|work from home|wfh)\b/gi, "")
+      .replace(/[\s,;\/()\-–]+/g, "") === ""
+  );
 }
 
 export function normaliseJob(raw: ArbeitnowJob): Job | null {
@@ -97,17 +115,18 @@ export function normaliseJob(raw: ArbeitnowJob): Job | null {
     : searchable.includes("hybrid")
       ? "Hybrid"
       : "Office";
-  const level: Job["level"] = /\b(senior|sr\.?|lead|principal|head|staff)\b/i.test(title)
+  const level: Job["level"] = seniorTitle.test(title)
     ? "Senior"
-    : /\b(junior|jr\.?|graduate|entry[- ]level)\b/i.test(title)
+    : juniorTitle.test(title)
       ? "Junior"
       : "Mid-level";
   const location = cleanText(raw.location) || (raw.remote ? "UK-wide" : "United Kingdom");
   const description = cleanText(raw.description);
   const score = Math.min(
     100,
-    (arrangement === "Remote" ? 100 : arrangement === "Hybrid" ? 85 : 75) +
-      (/scotland|edinburgh|glasgow|dundee|aberdeen|inverness/i.test(location) ? 5 : 0),
+    (arrangement === "Remote" ? 40 : arrangement === "Hybrid" ? 20 : 5) +
+      (scotlandLocation.test(location) ? 30 : arrangement === "Remote" ? 20 : 0) +
+      (level === "Junior" ? 30 : level === "Mid-level" ? 20 : 0),
   );
   const initials =
     employer
@@ -149,7 +168,12 @@ export function deduplicateJobs(list: Job[]) {
   return list
     .filter((job) => {
       const key = [job.title, job.employer, job.location]
-        .map((part) => part.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())
+        .map((part) =>
+          part
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim(),
+        )
         .join("|");
       if (ids.has(job.id) || keys.has(key)) return false;
       ids.add(job.id);
