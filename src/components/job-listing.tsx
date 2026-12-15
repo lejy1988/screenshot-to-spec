@@ -11,6 +11,18 @@ import {
 import { filterJobs, statuses, type Filters } from "@/lib/jobs";
 import { useJobs } from "./job-provider";
 import { JobCard } from "./job-card";
+
+const EXTERNAL_SEARCHES = [
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/jobs/search/?keywords=%28QA+OR+%22Software+Tester%22+OR+%22Test+Engineer%22%29+NOT+%28Senior+OR+Lead+OR+Principal+OR+Manager%29+%28Remote+OR+Scotland%29&location=United+Kingdom",
+  },
+  {
+    name: "Indeed UK",
+    url: "https://uk.indeed.com/jobs?q=%28QA+OR+%22Software+Tester%22+OR+%22Test+Engineer%22%29+-Senior+-Lead+-Principal+-Manager+%28Remote+OR+Scotland%29&l=United+Kingdom",
+  },
+];
+
 export function validateJobSearch(raw: Record<string, unknown>): Filters & { status?: string } {
   const result: Filters & { status?: string } = {};
   for (const key of [
@@ -203,6 +215,27 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
           )}
         </div>
       </section>
+      {mode === "find" && (
+        <div
+          className="filter-footer"
+          style={{ marginTop: "0.75rem", justifyContent: "space-between" }}
+        >
+          <span>Search external job boards:</span>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            {EXTERNAL_SEARCHES.map((search) => (
+              <a
+                key={search.name}
+                href={search.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                {search.name} <ArrowUpRight size={13} />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="results-heading">
         <h2>
           {results.length}{" "}
