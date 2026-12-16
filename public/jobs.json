@@ -1,7 +1,7 @@
 {
-  "source": "Arbeitnow UK",
+  "source": "Arbeitnow UK + Jobicy QA",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-16T04:36:47.601Z",
+  "generatedAt": "2026-12-16T16:30:44.341Z",
   "jobs": [
     {
       "id": "arbeitnow:qa-engineer-london-188113",
@@ -23,25 +23,6 @@
       ],
       "tone": "blue",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/inspiring-teachers/qa-engineer-london-188113"
-    },
-    {
-      "id": "arbeitnow:graduate-product-test-engineer-edinburgh-scotland-264022",
-      "title": "Graduate Product Test Engineer",
-      "employer": "Cirrus",
-      "initials": "C",
-      "location": "Edinburgh, Scotland",
-      "arrangement": "Office",
-      "level": "Junior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "For over four decades, Cirrus Logic has been propelled by the top engineers in mixed-signal processing. Our rockstar team thrives on solving complex challenges with innovative end-user solutions for the world's top consumer brands. Cirrus Logic is also known for its award-winning culture, built on a foundation of inclusion and fairness, meaningful community engagement, and delivering enjoyable employee experiences at every turn. But we couldn’t do it without our extraordinary workforce – and that’s where you come in. Join our team and help us continue to make Cirrus Logic an exceptional place to grow your career! Would you like to be challenged and be part of an organisation at the…",
-      "discovered": "2026-12-15",
-      "score": 65,
-      "skills": [
-        "Global Operations"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/graduate-product-test-engineer-edinburgh-scotland-264022"
     }
   ]
 }
