@@ -1,12 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   cleanText,
+  collectJobicyJobs,
   collectJobs,
+  collectListings,
   deduplicateJobs,
+  isJobicyJob,
+  isJobicyUkJob,
   isRelevantJob,
+  isRelevantJobicyJob,
   isUkJob,
   normaliseJob,
+  normaliseJobicyJob,
   type ArbeitnowJob,
+  type JobicyJob,
 } from "../../job-feed/collect";
 
 const keywords = ["qa engineer", "quality assurance", "software tester", "playwright"];
@@ -158,5 +165,196 @@ describe("Arbeitnow collector", () => {
       "Manual & API testing – remote",
     );
     expect(cleanText("&lt;p&gt;Manual &amp; API testing&lt;/p&gt;")).toBe("Manual & API testing");
+  });
+});
+
+function jobicyFixture(patch: Partial<JobicyJob> = {}): JobicyJob {
+  return {
+    id: 123,
+    jobTitle: "QA Engineer",
+    companyName: "Example &amp; Co",
+    jobGeo: "United Kingdom",
+    jobDescription:
+      "<p>UK applicants can apply. Build reliable software &amp; improve quality.</p>",
+    url: "https://jobicy.com/jobs/123",
+    pubDate: "2026-01-02T03:04:05+00:00",
+    jobIndustry: ["Quality Assurance"],
+    jobLevel: "Mid Level",
+    salaryMin: 30000,
+    salaryMax: 40000,
+    salaryCurrency: "GBP",
+    ...patch,
+  };
+}
+
+describe("Jobicy collector", () => {
+  it("validates required fields and optional arrays before using API data", () => {
+    expect(isJobicyJob(jobicyFixture())).toBe(true);
+    expect(isJobicyJob(null)).toBe(false);
+    expect(isJobicyJob({ ...jobicyFixture(), id: Number.NaN })).toBe(false);
+    expect(isJobicyJob({ ...jobicyFixture(), jobTitle: 42 })).toBe(false);
+    expect(isJobicyJob({ ...jobicyFixture(), jobIndustry: ["QA", 42] })).toBe(false);
+    expect(isJobicyJob({ ...jobicyFixture(), jobLevel: null })).toBe(false);
+  });
+
+  it("normalises stable IDs, cleaned content, publication dates and existing scoring", () => {
+    const first = normaliseJobicyJob(jobicyFixture());
+    const second = normaliseJobicyJob(jobicyFixture());
+    expect(first).toMatchObject({
+      id: "jobicy:123",
+      title: "QA Engineer",
+      employer: "Example & Co",
+      location: "United Kingdom",
+      arrangement: "Remote",
+      level: "Mid-level",
+      description: "UK applicants can apply. Build reliable software & improve quality.",
+      discovered: "2026-01-02",
+      score: 80,
+      applicationUrl: "https://jobicy.com/jobs/123",
+    });
+    expect(second?.id).toBe(first?.id);
+    expect(normaliseJobicyJob(jobicyFixture({ jobTitle: "Junior QA Engineer" }))).toMatchObject({
+      level: "Junior",
+      score: 90,
+    });
+    expect(normaliseJobicyJob(jobicyFixture({ pubDate: "not-a-date" }))).toBeNull();
+    expect(normaliseJobicyJob(jobicyFixture({ url: "javascript:alert(1)" }))).toBeNull();
+  });
+
+  it("preserves GBP and USD salaries without conversion or invented ranges", () => {
+    expect(normaliseJobicyJob(jobicyFixture())).toMatchObject({
+      salary: 30000,
+      salaryMax: 40000,
+      salaryCurrency: "GBP",
+    });
+    expect(
+      normaliseJobicyJob(
+        jobicyFixture({ salaryMin: 50000, salaryMax: 65000, salaryCurrency: "USD" }),
+      ),
+    ).toMatchObject({ salary: 50000, salaryMax: 65000, salaryCurrency: "USD" });
+    expect(
+      normaliseJobicyJob(
+        jobicyFixture({ salaryMin: 28000, salaryMax: null, salaryCurrency: "GBP" }),
+      ),
+    ).toMatchObject({ salary: 28000, salaryMax: null, salaryCurrency: "GBP" });
+  });
+
+  it("drops malformed salaries or currencies rather than guessing values", () => {
+    expect(
+      normaliseJobicyJob(
+        jobicyFixture({
+          salaryMin: Number.NaN,
+          salaryMax: Number.POSITIVE_INFINITY,
+          salaryCurrency: "GBP",
+        }),
+      ),
+    ).toMatchObject({ salary: null, salaryMax: null, salaryCurrency: null });
+    expect(
+      normaliseJobicyJob(
+        jobicyFixture({ salaryMin: 50000, salaryMax: 40000, salaryCurrency: "GBP" }),
+      ),
+    ).toMatchObject({ salary: null, salaryMax: null, salaryCurrency: null });
+    expect(
+      normaliseJobicyJob(
+        jobicyFixture({ salaryMin: 30000, salaryMax: 40000, salaryCurrency: "unknown" }),
+      ),
+    ).toMatchObject({ salary: null, salaryMax: null, salaryCurrency: null });
+  });
+
+  it.each([
+    ["United Kingdom", "", true],
+    ["Edinburgh, Scotland", "", true],
+    ["Europe", "UK applicants are welcome.", true],
+    ["Worldwide", "Candidates who are located in the United Kingdom can apply.", true],
+    ["Worldwide", "Applicants must be based in the UK.", true],
+    ["Europe", "Remote across Europe.", false],
+    ["Worldwide", "Work from anywhere.", false],
+    ["Remote", "", false],
+    ["USA", "Applicants in the United States only.", false],
+    ["Canada", "Canadian applicants only.", false],
+    ["London, Canada", "", false],
+    ["Europe", "UK applicants are not eligible.", false],
+    ["Worldwide", "We are a UK company, but only US residents can apply.", false],
+  ])("checks explicit UK eligibility for %s", (jobGeo, jobDescription, eligible) => {
+    const raw = jobicyFixture({ jobGeo, jobDescription });
+    expect(isJobicyUkJob(raw)).toBe(eligible);
+    expect(collectJobicyJobs([raw], keywords)).toHaveLength(eligible ? 1 : 0);
+  });
+
+  it.each(["Senior", "Lead", "Principal", "Director", "Manager", "Management"])(
+    "excludes %s Jobicy roles",
+    (seniority) => {
+      const raw = jobicyFixture({ jobTitle: `${seniority} QA Engineer` });
+      expect(isRelevantJobicyJob(raw, keywords)).toBe(false);
+      expect(collectJobicyJobs([raw], keywords)).toEqual([]);
+    },
+  );
+
+  it("also excludes roles marked senior in the API level field", () => {
+    const raw = jobicyFixture({ jobLevel: "Senior" });
+    expect(isRelevantJobicyJob(raw, keywords)).toBe(false);
+    expect(collectJobicyJobs([raw], keywords)).toEqual([]);
+  });
+
+  it("deduplicates repeated Jobicy IDs and cross-posted Arbeitnow vacancies", () => {
+    expect(collectJobicyJobs([jobicyFixture(), jobicyFixture()], keywords)).toHaveLength(1);
+    const arbeitnow = normaliseJob(
+      fixture({ company_name: "Example & Co", location: "United Kingdom" }),
+    );
+    const jobicy = normaliseJobicyJob(jobicyFixture());
+    expect(arbeitnow && jobicy).toBeTruthy();
+    if (!arbeitnow || !jobicy) return;
+    expect(deduplicateJobs([arbeitnow, jobicy])).toHaveLength(1);
+  });
+});
+
+describe("multi-source collection", () => {
+  const config = {
+    keywords,
+    sources: [
+      { name: "Arbeitnow UK", url: "https://arbeitnow.test/jobs", type: "arbeitnow" },
+      { name: "Jobicy QA", url: "https://jobicy.test/jobs", type: "jobicy" },
+    ],
+  };
+
+  function jsonResponse(payload: unknown, status = 200) {
+    return new Response(JSON.stringify(payload), {
+      status,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  function sourceFetcher(failed: "arbeitnow" | "jobicy" | null): typeof fetch {
+    return async (input) => {
+      const url = String(input);
+      if (url.includes("arbeitnow")) {
+        if (failed === "arbeitnow") return jsonResponse({}, 503);
+        return jsonResponse({
+          data: [fixture({ company_name: "Example & Co", location: "United Kingdom" })],
+          links: { next: null },
+        });
+      }
+      if (failed === "jobicy") return jsonResponse({}, 503);
+      return jsonResponse({ jobs: [{ jobTitle: 42 }, jobicyFixture()] });
+    };
+  }
+
+  it.each([
+    ["jobicy", "arbeitnow:qa-engineer-edinburgh-123"],
+    ["arbeitnow", "jobicy:123"],
+  ] as const)("keeps successful results when %s fails", async (failed, expectedId) => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const result = await collectListings(config, sourceFetcher(failed));
+      expect(result.map((job) => job.id)).toEqual([expectedId]);
+    } finally {
+      warning.mockRestore();
+    }
+  });
+
+  it("combines sources, discards malformed rows and removes cross-source duplicates", async () => {
+    const result = await collectListings(config, sourceFetcher(null));
+    expect(result).toHaveLength(1);
+    expect(result[0]?.id).toBe("arbeitnow:qa-engineer-edinburgh-123");
   });
 });

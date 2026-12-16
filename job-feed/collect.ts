@@ -208,6 +208,160 @@ export function collectJobs(rawJobs: ArbeitnowJob[], keywords: string[]) {
   return deduplicateJobs(normalised);
 }
 
+const jobicyUkCountry =
+  /\b(uk|u\.k\.|united kingdom|great britain|england|scotland|wales|northern ireland)\b/i;
+const jobicyOverseasCountry =
+  /\b(australia|new zealand|canada|usa|u\.s\.a\.|united states|mexico|brazil|india|singapore|south africa)\b/i;
+const ukApplicantCountry =
+  "(?:uk|u\\.k\\.|united kingdom|great britain|england|scotland|wales|northern ireland)";
+const jobicyUkExclusion = new RegExp(
+  `\\b(?:(?:no|excluding|except)\\s+(?:the\\s+)?${ukApplicantCountry}|${ukApplicantCountry}\\s+(?:applicants|candidates)\\s+(?:are\\s+)?not\\s+(?:eligible|welcome|accepted)|not\\s+(?:open|available|eligible)\\s+to\\s+(?:the\\s+)?${ukApplicantCountry})\\b`,
+  "i",
+);
+const jobicyUkEligibility = [
+  new RegExp(
+    `\\b${ukApplicantCountry}\\s+(?:applicants|candidates)\\s+(?:only|(?:are\\s+)?(?:welcome|eligible|accepted|able to apply|can apply))\\b`,
+    "i",
+  ),
+  new RegExp(
+    `\\b(?:applicants|candidates)\\s+(?:[\\w-]+\\s+){0,3}(?:in|from)\\s+(?:the\\s+)?${ukApplicantCountry}\\b`,
+    "i",
+  ),
+  new RegExp(
+    `\\b(?:based|located|resident|residing)\\s+in\\s+(?:the\\s+)?${ukApplicantCountry}\\b`,
+    "i",
+  ),
+  new RegExp(
+    `\\b(?:open|available|eligible)\\s+to\\s+(?:[\\w-]+\\s+){0,5}${ukApplicantCountry}\\b`,
+    "i",
+  ),
+];
+
+export function isRelevantJobicyJob(job: JobicyJob, keywords: string[]) {
+  if (seniorTitle.test(cleanText(job.jobTitle)) || seniorTitle.test(job.jobLevel ?? ""))
+    return false;
+  if (
+    /\b(design for test|qpu|semiconductor|hardware|electronics|electrical|mechanical)\b/i.test(
+      job.jobTitle,
+    )
+  )
+    return false;
+  const searchable = [job.jobTitle, ...(job.jobIndustry ?? [])].join(" ");
+  return keywords.some((keyword) =>
+    new RegExp(`\\b${escapeRegExp(keyword)}\\b`, "i").test(searchable),
+  );
+}
+
+export function isJobicyUkJob(job: JobicyJob) {
+  const location = cleanText(job.jobGeo);
+  const description = cleanText(job.jobDescription);
+  if (jobicyUkExclusion.test(`${location} ${description}`)) return false;
+  // Do not mistake a UK city name in an overseas-only location for UK eligibility.
+  if (jobicyOverseasCountry.test(location) && !jobicyUkCountry.test(location)) return false;
+  if (ukLocation.test(location)) return true;
+  // Europe, Worldwide and Remote are insufficient without an explicit UK statement.
+  return jobicyUkEligibility.some((pattern) => pattern.test(description));
+}
+
+function validSalary(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+export function normaliseJobicyJob(raw: JobicyJob): JobicyCollectedJob | null {
+  const id = String(raw.id).trim();
+  const title = cleanText(raw.jobTitle);
+  const employer = cleanText(raw.companyName);
+  if (!id || !title || !employer || (typeof raw.id === "number" && !Number.isFinite(raw.id)))
+    return null;
+
+  let applicationUrl: URL;
+  try {
+    applicationUrl = new URL(raw.url);
+    if (!["http:", "https:"].includes(applicationUrl.protocol)) return null;
+  } catch {
+    return null;
+  }
+  const published = new Date(raw.pubDate);
+  if (Number.isNaN(published.getTime())) return null;
+
+  const location = cleanText(raw.jobGeo);
+  const description = cleanText(raw.jobDescription);
+  const level: Job["level"] = juniorTitle.test(title) ? "Junior" : "Mid-level";
+  const score = Math.min(
+    100,
+    40 + (scotlandLocation.test(location) ? 30 : 20) + (level === "Junior" ? 30 : 20),
+  );
+  const initials =
+    employer
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word[0] ?? "")
+      .join("")
+      .toUpperCase() || "QA";
+  const tone = tones[[...employer].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4];
+  const skills = (raw.jobIndustry ?? []).map(cleanText).filter(Boolean);
+  const currency =
+    typeof raw.salaryCurrency === "string" && /^[a-z]{3}$/i.test(raw.salaryCurrency.trim())
+      ? raw.salaryCurrency.trim().toUpperCase()
+      : null;
+  let salary = validSalary(raw.salaryMin);
+  let salaryMax = validSalary(raw.salaryMax);
+  if (!currency || (salary !== null && salaryMax !== null && salary > salaryMax)) {
+    salary = null;
+    salaryMax = null;
+  }
+
+  return {
+    id: `jobicy:${id}`,
+    title,
+    employer,
+    initials,
+    location,
+    arrangement: "Remote",
+    level,
+    salary,
+    salaryMax,
+    salaryCurrency: salary === null && salaryMax === null ? null : currency,
+    description:
+      description.length > 700
+        ? `${description.slice(0, 700).replace(/\s+\S*$/, "")}…`
+        : description || "View the original listing for the full role description.",
+    discovered: published.toISOString().slice(0, 10),
+    score,
+    skills: skills.length ? skills.slice(0, 5) : ["Quality assurance"],
+    tone: tone ?? "violet",
+    applicationUrl: applicationUrl.toString(),
+  };
+}
+
+export function collectJobicyJobs(rawJobs: JobicyJob[], keywords: string[]) {
+  const normalised = rawJobs
+    .filter((job) => isRelevantJobicyJob(job, keywords) && isJobicyUkJob(job))
+    .map(normaliseJobicyJob)
+    .filter((job): job is JobicyCollectedJob => job !== null);
+  return deduplicateJobs(normalised);
+}
+
+export function isJobicyJob(value: unknown): value is JobicyJob {
+  if (!value || typeof value !== "object") return false;
+  const job = value as Record<string, unknown>;
+  const id = job["id"];
+  return (
+    ((typeof id === "string" && id.trim().length > 0) ||
+      (typeof id === "number" && Number.isFinite(id))) &&
+    typeof job["jobTitle"] === "string" &&
+    typeof job["companyName"] === "string" &&
+    typeof job["jobGeo"] === "string" &&
+    typeof job["jobDescription"] === "string" &&
+    typeof job["url"] === "string" &&
+    typeof job["pubDate"] === "string" &&
+    (job["jobIndustry"] === undefined ||
+      (Array.isArray(job["jobIndustry"]) &&
+        job["jobIndustry"].every((industry) => typeof industry === "string"))) &&
+    (job["jobLevel"] === undefined || typeof job["jobLevel"] === "string")
+  );
+}
+
 function isArbeitnowJob(value: unknown): value is ArbeitnowJob {
   if (!value || typeof value !== "object") return false;
   const job = value as Record<string, unknown>;
@@ -225,11 +379,11 @@ function isArbeitnowJob(value: unknown): value is ArbeitnowJob {
   );
 }
 
-async function fetchListings(url: string) {
+async function fetchListings(url: string, fetcher: typeof fetch = fetch) {
   const rawJobs: ArbeitnowJob[] = [];
   let next: string | null = url;
   for (let page = 0; page < MAX_PAGES && next; page += 1) {
-    const response = await fetch(next, {
+    const response = await fetcher(next, {
       headers: { Accept: "application/json", "User-Agent": "QA-Jobs-Radar/1.0" },
       signal: AbortSignal.timeout(20_000),
     });
@@ -245,25 +399,62 @@ async function fetchListings(url: string) {
   return rawJobs;
 }
 
+export async function fetchJobicyListings(url: string, fetcher: typeof fetch = fetch) {
+  const response = await fetcher(url, {
+    headers: { Accept: "application/json", "User-Agent": "QA-Jobs-Radar/1.0" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`Jobicy returned HTTP ${response.status}`);
+  const payload = (await response.json()) as { jobs?: unknown };
+  if (!Array.isArray(payload.jobs)) throw new Error("Jobicy returned an invalid job list");
+  return payload.jobs.filter(isJobicyJob);
+}
+
+export async function collectListings(config: Sources, fetcher: typeof fetch = fetch) {
+  const results = await Promise.allSettled(
+    config.sources.map(async (source) => {
+      if (source.type === "arbeitnow") {
+        const rawJobs = await fetchListings(source.url, fetcher);
+        return collectJobs(rawJobs, config.keywords);
+      }
+      if (source.type === "jobicy") {
+        const rawJobs = await fetchJobicyListings(source.url, fetcher);
+        return collectJobicyJobs(rawJobs, config.keywords);
+      }
+      throw new Error(`Unsupported job source: ${source.type}`);
+    }),
+  );
+  const collected: Job[] = [];
+  let succeeded = 0;
+  results.forEach((result, index) => {
+    const source = config.sources[index];
+    if (result.status === "fulfilled") {
+      succeeded += 1;
+      collected.push(...result.value);
+    } else {
+      const reason = result.reason instanceof Error ? result.reason.message : String(result.reason);
+      console.warn(`Skipping ${source?.name ?? "unknown job source"}: ${reason}`);
+    }
+  });
+  if (succeeded === 0 && results.length > 0) throw new Error("All job sources failed");
+  return deduplicateJobs(collected);
+}
+
 export async function collect() {
   const root = process.cwd();
   const config = JSON.parse(
     await readFile(path.join(root, "job-feed", "sources.json"), "utf8"),
   ) as Sources;
-  const source = config.sources.find((item) => item.type === "arbeitnow");
-  if (!source) throw new Error("No Arbeitnow source is configured");
-
-  const rawJobs = await fetchListings(source.url);
-  const jobs = collectJobs(rawJobs, config.keywords);
+  const jobs = await collectListings(config);
   const feed = {
-    source: source.name,
+    source: config.sources.map((source) => source.name).join(" + "),
     sourceUrl: "https://www.arbeitnow.co.uk/",
     generatedAt: new Date().toISOString(),
     jobs,
   };
   const destination = path.join(root, "public", "jobs.json");
   await writeFile(destination, `${JSON.stringify(feed, null, 2)}\n`, "utf8");
-  console.log(`Saved ${jobs.length} UK QA/testing jobs from ${rawJobs.length} listings.`);
+  console.log(`Saved ${jobs.length} UK QA/testing jobs from ${config.sources.length} sources.`);
 }
 
 const entry = process.argv[1];
