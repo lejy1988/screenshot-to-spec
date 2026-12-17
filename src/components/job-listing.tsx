@@ -25,6 +25,10 @@ const EXTERNAL_SEARCHES = [
     name: "Ministry of Testing",
     url: "https://www.ministryoftesting.com/jobs",
   },
+  {
+    name: "Games Jobs Index",
+    url: "https://gamesjobsindex.com/?category=Quality+Assurance&level=entry%2Cinternship",
+  },
 ];
 
 export function validateJobSearch(raw: Record<string, unknown>): Filters & { status?: string } {
