@@ -21,6 +21,14 @@ const EXTERNAL_SEARCHES = [
     name: "Indeed UK",
     url: "https://uk.indeed.com/jobs?q=%28QA+OR+%22Software+Tester%22+OR+%22Test+Engineer%22%29+-Senior+-Lead+-Principal+-Manager+%28Remote+OR+Scotland%29&l=United+Kingdom",
   },
+  {
+    name: "Ministry of Testing",
+    url: "https://www.ministryoftesting.com/jobs",
+  },
+  {
+    name: "Games Jobs Index",
+    url: "https://gamesjobsindex.com/?category=Quality+Assurance&level=entry%2Cinternship",
+  },
 ];
 
 export function validateJobSearch(raw: Record<string, unknown>): Filters & { status?: string } {
