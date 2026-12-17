@@ -1,8 +1,27 @@
 {
-  "source": "Arbeitnow UK + Jobicy QA",
+  "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-17T10:52:09.486Z",
+  "generatedAt": "2026-12-17T13:00:43.665Z",
   "jobs": [
+    {
+      "id": "greenhouse:4517650009",
+      "title": "QA Engineer",
+      "employer": "Allego",
+      "initials": "A",
+      "location": "Newcastle, UK - Remote",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "description": "Allego is a rapidly growing SaaS technology company in the Boston area and creator of the market-leading Revenue Enablement Platform. Our technology helps Go-To-Market teams build the skills and access the knowledge they need to succeed in every selling situation. Allego has been named a Leader for 2 consecutive years in the Gartner® Magic Quadrant™ for Revenue Enablement Platforms. Separately, Allego was also named a Leader in The Forrester Wave™: Revenue Enablement Platforms, Q4 2026. Not only are we growing quickly, but we’ve also been recognized as a top place to work by The Boston Business Journal, The Boston Globe, and Inc. Magazine. In addition, Selling Power named Allego one of the…",
+      "discovered": "2026-12-15",
+      "score": 80,
+      "skills": [
+        "320 QA"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://job-boards.greenhouse.io/allego/jobs/4517650009"
+    },
     {
       "id": "arbeitnow:graduate-product-test-engineer-edinburgh-scotland-264022",
       "title": "Graduate Product Test Engineer",
@@ -21,6 +40,44 @@
       ],
       "tone": "violet",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/graduate-product-test-engineer-edinburgh-scotland-264022"
+    },
+    {
+      "id": "arbeitnow:senior-infrastructure-quality-engineer-edinburgh-76007",
+      "title": "Senior Infrastructure Quality Engineer",
+      "employer": "Dayshape",
+      "initials": "D",
+      "location": "Edinburgh Hybrid",
+      "arrangement": "Hybrid",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "Our purpose is simple. Improve people’s working lives, yours included! About Us We’re Dayshape—an award-winning software scale-up with big ambitions and the momentum to match. Trusted by Big Four and many other top professional services firms globally, our AI-powered resource management platform is helping organisations to achieve extraordinary results. Our platform stands apart as the only solution that combines advanced AI, real-time project financials, and firm-wide insights to elevate resource management to a strategic function. By driving profitable growth, powering confident decisions, and ensuring satisfied clients and teams—we're helping our customers build strong organisations and…",
+      "discovered": "2026-12-15",
+      "score": 50,
+      "skills": [
+        "Engineering"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/dayshape/senior-infrastructure-quality-engineer-edinburgh-76007"
+    },
+    {
+      "id": "arbeitnow:senior-qa-engineer-466582",
+      "title": "Senior QA Engineer",
+      "employer": "Dexory",
+      "initials": "D",
+      "location": "United Kingdom",
+      "arrangement": "Office",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "Senior QA Engineer Location: Remote Permanent, Full-time At Dexory, we are transforming the warehousing and logistics industry through data intelligence. We're currently recruiting for a Senior QA Engineer to join a growing QA team and help make DexoryView, its AI features and the wider applications reliable for customers. You will be responsible for hands-on manual, exploratory and AI-assisted testing and automation, while helping shape how the team tests and supporting other testers. Ideally scale up environment, some automation but very much a blended role with manual testing. Strong stakeholder management skills, someone who has ideally built tooling / solved problems end to end. Nice…",
+      "discovered": "2026-12-17",
+      "score": 5,
+      "skills": [
+        "Software & IT"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/dexory/senior-qa-engineer-466582"
     }
   ]
 }
