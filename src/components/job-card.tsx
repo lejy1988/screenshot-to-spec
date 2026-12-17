@@ -9,13 +9,14 @@ import {
   StickyNote,
 } from "lucide-react";
 import { useState } from "react";
-import { statuses, salaryLabel, type Job } from "@/lib/jobs";
+import { statuses, salaryLabel, jobSource, type Job } from "@/lib/jobs";
 import { useJobs } from "./job-provider";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 export function JobCard({ job }: { job: Job }) {
   const { state, update, ready, feed } = useJobs();
   const item = state[job.id] ?? { saved: false, status: "New", notes: "" };
   const [open, setOpen] = useState(false);
+  const source = jobSource(job);
   return (
     <>
       <article className="job-card" aria-label={`${job.title} at ${job.employer}`}>
@@ -54,6 +55,7 @@ export function JobCard({ job }: { job: Job }) {
             <small>{job.salary !== null ? " / year" : ""}</small>
           </span>
         </div>
+        {feed.status === "live" && <p className="muted-text">Source: {source}</p>}
         <p className="job-description">{job.description}</p>
         <div className="skill-tags">
           {job.skills.map((s) => (
@@ -88,7 +90,7 @@ export function JobCard({ job }: { job: Job }) {
           </DialogDescription>
           <div className="detail-demo">
             {feed.status === "live"
-              ? `Live vacancy discovered through ${feed.source}.`
+              ? `Live vacancy · Source: ${source}.`
               : "Demonstration listing — not a real vacancy."}
           </div>
           <div className="detail-facts">
@@ -148,7 +150,7 @@ export function JobCard({ job }: { job: Job }) {
           </div>
           <p className="demo-link-note">
             {feed.status === "live"
-              ? "Opens the original vacancy on Arbeitnow UK in a new tab."
+              ? "Opens the original vacancy on its job board or employer careers page in a new tab."
               : "Opens example.com only. No real application can be submitted."}
           </p>
         </DialogContent>

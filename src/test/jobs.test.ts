@@ -1,5 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { jobs, filterJobs, initialState, parseState, metrics, statuses } from "@/lib/jobs";
+import {
+  jobs,
+  filterJobs,
+  initialState,
+  parseState,
+  metrics,
+  statuses,
+  jobSource,
+  parseJobFeed,
+} from "@/lib/jobs";
+describe("Individual vacancy sources", () => {
+  it.each([
+    ["https://www.arbeitnow.co.uk/jobs/qa", "Arbeitnow"],
+    ["https://jobicy.com/jobs/123", "Jobicy"],
+    ["https://job-boards.greenhouse.io/allego/jobs/123", "Allego careers (Greenhouse)"],
+    ["https://careers.example.org/qa", "careers.example.org"],
+    ["invalid", "Original job board"],
+  ])("identifies %s without using aggregate feed metadata", (applicationUrl, expected) => {
+    expect(jobSource({ ...jobs[0]!, employer: "Allego", applicationUrl })).toBe(expected);
+  });
+  it("normalises legacy feed labels without changing vacancies", () => {
+    const feed = parseJobFeed({
+      source: "Arbeitnow UK + Jobicy QA + Allego",
+      generatedAt: "2026-12-17T13:00:00Z",
+      jobs: [jobs[0]!],
+    });
+    expect(feed?.source).toBe("Arbeitnow + Jobicy QA + Allego");
+    expect(feed?.jobs).toEqual([jobs[0]!]);
+  });
+});
 describe("Job filtering", () => {
   it("searches job titles without case sensitivity", () => {
     expect(filterJobs(jobs, { q: "junior qa" }).map((j) => j.title)).toEqual([

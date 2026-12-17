@@ -25,6 +25,18 @@ export type Job = {
   applicationUrl: string;
 };
 export type JobFeed = { source: string; generatedAt: string; jobs: Job[] };
+export function jobSource(job: Job): string {
+  try {
+    const host = new URL(job.applicationUrl).hostname.replace(/^www\./, "");
+    if (host === "arbeitnow.co.uk" || host === "arbeitnow.com") return "Arbeitnow";
+    if (host === "jobicy.com") return "Jobicy";
+    if (host === "job-boards.greenhouse.io" || host === "boards.greenhouse.io")
+      return `${job.employer} careers (Greenhouse)`;
+    return host;
+  } catch {
+    return "Original job board";
+  }
+}
 export function parseJobFeed(raw: unknown): JobFeed | null {
   if (!raw || typeof raw !== "object") return null;
   const feed = raw as Record<string, unknown>;
@@ -83,7 +95,11 @@ export function parseJobFeed(raw: unknown): JobFeed | null {
       applicationUrl: String(row["applicationUrl"]),
     });
   }
-  return { source: feed["source"], generatedAt: feed["generatedAt"], jobs: parsed };
+  return {
+    source: feed["source"].replace(/\bArbeitnow UK\b/g, "Arbeitnow"),
+    generatedAt: feed["generatedAt"],
+    jobs: parsed,
+  };
 }
 export type JobState = { saved: boolean; status: Status; notes: string };
 export type SavedState = Record<string, JobState>;
@@ -366,7 +382,7 @@ export function salaryLabel(job: Job) {
 }
 export function pageHead(title: string) {
   const description =
-    "Your personal UK software testing and quality assurance job-search dashboard. Live Arbeitnow UK listings with a clearly labelled demonstration fallback.";
+    "Your personal UK software testing and quality assurance job-search dashboard. Live listings from Arbeitnow, Jobicy and Allego with a clearly labelled demonstration fallback.";
   return {
     meta: [
       { title: `${title} · QA Jobs Radar` },

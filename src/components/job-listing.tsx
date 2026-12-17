@@ -64,10 +64,12 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
         ? (state[j.id]?.status ?? "New") !== "New"
         : true,
   );
-  const results = filterJobs(base, search).filter(
+  const { salary, ...nonSalarySearch } = search;
+  const filters = mode === "find" ? nonSalarySearch : search;
+  const results = filterJobs(base, filters).filter(
     (j) => !search.status || state[j.id]?.status === search.status,
   );
-  const active = Object.entries(search).filter(([k, v]) => k !== "sort" && v).length;
+  const active = Object.entries(filters).filter(([k, v]) => k !== "sort" && v).length;
   const title =
     mode === "find"
       ? "Find your next opportunity"
@@ -178,20 +180,22 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
               ))}
             </select>
           </label>
-          <label>
-            Salary
-            <select
-              value={search.salary ?? ""}
-              onChange={(e) => setFilter("salary", e.target.value)}
-            >
-              <option value="">Any salary</option>
-              {[30000, 40000, 50000, 60000].map((n) => (
-                <option key={n} value={n}>
-                  £{n.toLocaleString("en-GB")}+ range
-                </option>
-              ))}
-            </select>
-          </label>
+          {mode !== "find" && (
+            <label>
+              Salary
+              <select
+                value={search.salary ?? ""}
+                onChange={(e) => setFilter("salary", e.target.value)}
+              >
+                <option value="">Any salary</option>
+                {[30000, 40000, 50000, 60000].map((n) => (
+                  <option key={n} value={n}>
+                    £{n.toLocaleString("en-GB")}+ range
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
             Status
             <select
@@ -211,7 +215,11 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
             {active
               ? `${active} active filter${active === 1 ? "" : "s"}`
               : "Find the right fit for you"}
-            <span className="salary-hint">Salary filter uses the top of the advertised range.</span>
+            {mode !== "find" && (
+              <span className="salary-hint">
+                Salary filter uses the top of the advertised range.
+              </span>
+            )}
           </span>
           {active > 0 && (
             <button
@@ -255,7 +263,7 @@ export function JobListing({ mode }: { mode: "find" | "saved" | "applications" }
                 ? "opportunity"
                 : "opportunities"}
           <span className="results-subtitle">
-            {feed.status === "live" ? " · Live Arbeitnow UK listings" : " · Demonstration listings"}
+            {feed.status === "live" ? " · Live UK QA listings" : " · Demonstration listings"}
           </span>
         </h2>
         <label>

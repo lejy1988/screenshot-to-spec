@@ -53,20 +53,18 @@ function Settings() {
             </span>
             <div>
               <h2>Free job discovery</h2>
-              <p>Arbeitnow UK · no API key.</p>
+              <p>Arbeitnow · Jobicy · Allego</p>
             </div>
           </div>
           <p>
-            Public vacancies come from Arbeitnow UK. The included GitHub Actions workflow is
-            scheduled every two hours; no database, account, or paid service is needed.
+            Public vacancies come from Arbeitnow, Jobicy and Allego’s employer career board. The
+            included GitHub Actions workflow is scheduled every two hours; no database, account, or
+            paid service is needed.
           </p>
           <div className="detail-demo">
             <Info size={16} />
-            Live listings link to the original vacancy on{" "}
-            <a href="https://www.arbeitnow.co.uk/" target="_blank" rel="noopener noreferrer">
-              Arbeitnow UK
-            </a>
-            . Clearly marked demo jobs are used only if the feed cannot load.
+            Each live listing shows its source and links to the original vacancy on its job board or
+            employer careers page. Clearly marked demo jobs are used only if the feed cannot load.
           </div>
           {feed.status === "live" && (
             <p className="muted-text">

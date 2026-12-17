@@ -1,4 +1,7 @@
 # QA Jobs Radar
+- [x] Correct multi-source vacancy labels and original-link descriptions; remove Find Jobs salary filtering.
+- [x] Verify interface changes and build check; run all tests without changing the feed or collector.
+- [ ] Existing collector seniority tests: 15 failures require separate permission to change the collector; left untouched for this interface-only request.
 - [x] Build dashboard, job search, saved jobs, application tracking, and settings.
 - [x] Add local persistence and clearly marked demonstration listings.
 - [x] Test filters, status changes, notes, local persistence, and mobile layout.
