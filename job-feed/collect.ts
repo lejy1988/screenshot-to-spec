@@ -436,7 +436,7 @@ export function collectGreenhouseJobs(rawJobs: GreenhouseJob[], employer: string
     const published = raw.updated_at ? new Date(raw.updated_at) : new Date();
     const adapted: ArbeitnowJob = {
       slug: String(raw.id), company_name: employer, title: raw.title,
-      description: raw.content ?? "", remote: /\\bremote\\b/i.test(location),
+      description: raw.content ?? "", remote: /\bremote\b/i.test(location),
       url: raw.absolute_url, tags, location,
       created_at: Number.isNaN(published.getTime()) ? 0 : Math.floor(published.getTime() / 1000),
     };
