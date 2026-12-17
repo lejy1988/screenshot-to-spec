@@ -31,6 +31,7 @@ export type JobicyJob = {
 };
 
 export type JobicyCollectedJob = Job & { salaryCurrency: string | null };
+export type GreenhouseJob = { id: number; title: string; location?: { name?: string }; absolute_url: string; content?: string; updated_at?: string; departments?: { name?: string }[] };
 type Source = { name: string; url: string; type: string };
 type Sources = { sources: Source[]; keywords: string[] };
 
@@ -83,7 +84,6 @@ export function cleanText(html: string) {
 }
 
 export function isRelevantJob(job: ArbeitnowJob, keywords: string[]) {
-  if (seniorTitle.test(cleanText(job.title))) return false;
   if (
     /\b(design for test|qpu|semiconductor|hardware|electronics|electrical|mechanical)\b/i.test(
       job.title,
@@ -238,8 +238,6 @@ const jobicyUkEligibility = [
 ];
 
 export function isRelevantJobicyJob(job: JobicyJob, keywords: string[]) {
-  if (seniorTitle.test(cleanText(job.jobTitle)) || seniorTitle.test(job.jobLevel ?? ""))
-    return false;
   if (
     /\b(design for test|qpu|semiconductor|hardware|electronics|electrical|mechanical)\b/i.test(
       job.jobTitle,
@@ -410,6 +408,46 @@ export async function fetchJobicyListings(url: string, fetcher: typeof fetch = f
   return payload.jobs.filter(isJobicyJob);
 }
 
+export function isGreenhouseJob(value: unknown): value is GreenhouseJob {
+  if (!value || typeof value !== "object") return false;
+  const job = value as Record<string, unknown>;
+  return typeof job["id"] === "number" && Number.isFinite(job["id"]) &&
+    typeof job["title"] === "string" && typeof job["absolute_url"] === "string" &&
+    (job["location"] === undefined || (typeof job["location"] === "object" && job["location"] !== null &&
+      ((job["location"] as Record<string, unknown>)["name"] === undefined ||
+       typeof (job["location"] as Record<string, unknown>)["name"] === "string")));
+}
+
+export async function fetchGreenhouseListings(url: string, fetcher: typeof fetch = fetch) {
+  const response = await fetcher(url, {
+    headers: { Accept: "application/json", "User-Agent": "QA-Jobs-Radar/1.0" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`Greenhouse returned HTTP ${response.status}`);
+  const payload = (await response.json()) as { jobs?: unknown };
+  if (!Array.isArray(payload.jobs)) throw new Error("Greenhouse returned an invalid job list");
+  return payload.jobs.filter(isGreenhouseJob);
+}
+
+export function collectGreenhouseJobs(rawJobs: GreenhouseJob[], employer: string, keywords: string[]) {
+  const normalised = rawJobs.flatMap((raw) => {
+    const location = cleanText(raw.location?.name ?? "");
+    const tags = (raw.departments ?? []).map((department) => cleanText(department.name ?? "")).filter(Boolean);
+    const published = raw.updated_at ? new Date(raw.updated_at) : new Date();
+    const adapted: ArbeitnowJob = {
+      slug: String(raw.id), company_name: employer, title: raw.title,
+      description: raw.content ?? "", remote: /\bremote\b/i.test(location),
+      url: raw.absolute_url, tags, location,
+      created_at: Number.isNaN(published.getTime()) ? 0 : Math.floor(published.getTime() / 1000),
+    };
+    if (!isRelevantJob(adapted, keywords) || !isUkJob(adapted)) return [];
+    const job = normaliseJob(adapted);
+    return job ? [{ ...job, id: `greenhouse:${raw.id}`,
+      discovered: Number.isNaN(published.getTime()) ? job.discovered : published.toISOString().slice(0, 10) }] : [];
+  });
+  return deduplicateJobs(normalised);
+}
+
 export async function collectListings(config: Sources, fetcher: typeof fetch = fetch) {
   const results = await Promise.allSettled(
     config.sources.map(async (source) => {
@@ -420,6 +458,10 @@ export async function collectListings(config: Sources, fetcher: typeof fetch = f
       if (source.type === "jobicy") {
         const rawJobs = await fetchJobicyListings(source.url, fetcher);
         return collectJobicyJobs(rawJobs, config.keywords);
+      }
+      if (source.type === "greenhouse") {
+        const rawJobs = await fetchGreenhouseListings(source.url, fetcher);
+        return collectGreenhouseJobs(rawJobs, source.name, config.keywords);
       }
       throw new Error(`Unsupported job source: ${source.type}`);
     }),
