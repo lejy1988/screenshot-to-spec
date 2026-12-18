@@ -1,8 +1,68 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-18T14:32:30.424Z",
+  "generatedAt": "2026-12-18T20:14:35.798Z",
   "jobs": [
+    {
+      "id": "jobicy:169831",
+      "title": "Kazakh Localization QA Tester / Proofreader",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "France, Germany, Greece, Ireland, Italy, Romania, Spain, UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "About Welocalize Welocalize, a Welo Global brand, serves localization teams through AI-enabled multilingual content solutions that enable enterprises to operate and scale globally. Welocalize combines AI, automation, and human expertise to support enterprises in more than 300 languages, enabling accurate, culturally aligned, and compliant multilingual content at scale. Welocalize’s Opal Platform comprises patented technology designed to automate multilingual content and improve workflow performance for enterprises. Opal functions as an agentic system that orchestrates AI, automation, and human expertise to coordinate content workflows across the lifecycle, improving speed, scalability, and…",
+      "discovered": "2026-12-18",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/169831-kazakh-localization-qa-tester-proofreader-2"
+    },
+    {
+      "id": "jobicy:169837",
+      "title": "MSR Project - English (United Kingdom) Culture Expert (V2)",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": 55,
+      "salaryMax": 62,
+      "salaryCurrency": "USD",
+      "description": "Note : If you have already completed and still active in following Project/Role MSR Project - English (United Kingdom) Culture Expert (Without the V2 tag), Project Lyra English (UK) Culture Expert, English (UK) Quality Control Specialist Project Lyra, please do not apply for this role, concurrent participation in this and the above projects is not allowed. Overview Are you passionate about languages, writing, and quality evaluation? We are launching an exciting language evaluation project and are looking for English-speaking experts to join our team. What you will do: Identify realistic search-related failures where an AI model provides inadequate responses. Create search queries, test…",
+      "discovered": "2026-12-18",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/169837-msr-project-english-united-kingdom-culture-expert-v2"
+    },
+    {
+      "id": "jobicy:169839",
+      "title": "MSR Project - English (United Kingdom) Quality Control",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": 60,
+      "salaryMax": 68,
+      "salaryCurrency": "USD",
+      "description": "Note : If you have already completed and still active in following Project/Role English (UK) Quality Control Specialist Project Lyra, Project Lyra English (UK) Culture Expert, please do not apply for this role, concurrent participation in this and the above projects is not allowed. Overview Are you passionate about languages, writing, and quality evaluation? We are launching an exciting language evaluation project and are looking for English-speaking experts to join our team. What you will do: Identify realistic search-related failures where an AI model provides inadequate responses. Create search queries, test them, document what went wrong, and write instructions and evaluation criteria…",
+      "discovered": "2026-12-18",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/169839-msr-project-english-united-kingdom-quality-control"
+    },
     {
       "id": "greenhouse:4517650009",
       "title": "QA Engineer",
