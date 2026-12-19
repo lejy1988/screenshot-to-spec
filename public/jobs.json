@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-19T07:15:54.308Z",
+  "generatedAt": "2026-12-19T13:44:58.261Z",
   "jobs": [
     {
       "id": "jobicy:169831",
@@ -83,25 +83,6 @@
       "applicationUrl": "https://job-boards.greenhouse.io/allego/jobs/4517650009"
     },
     {
-      "id": "arbeitnow:senior-software-engineer-ml-qa-bristol-274322",
-      "title": "Senior Software Engineer (ML QA)",
-      "employer": "Graphcore",
-      "initials": "G",
-      "location": "Bristol",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "About the job Help Graphcore’s ML software stack run accurately, reliably and efficiently on AI accelerators. As a senior software engineer in ML QA, you’ll own testing and benchmarking tools that span frameworks and hardware. Your work will help teams catch regressions early and understand how software changes affect model behaviour.&nbsp;You’ll use open-source models to investigate correctness and performance, from individual operations and subgraphs to full models and multi-node workloads. Mixed precision and quantisation bring practical trade-offs between numerical accuracy and speed.You’ll shape how engineers write and run tests across repositories, and decide where deeper coverage…",
-      "discovered": "2026-12-18",
-      "score": 5,
-      "skills": [
-        "Software Ops"
-      ],
-      "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/senior-software-engineer-ml-qa-bristol-274322"
-    },
-    {
       "id": "arbeitnow:senior-software-engineer-ml-qa-cambridge-474952",
       "title": "Senior Software Engineer (ML QA)",
       "employer": "Graphcore",
@@ -119,25 +100,6 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/senior-software-engineer-ml-qa-cambridge-474952"
-    },
-    {
-      "id": "arbeitnow:senior-software-engineer-ml-qa-london-481497",
-      "title": "Senior Software Engineer (ML QA)",
-      "employer": "Graphcore",
-      "initials": "G",
-      "location": "London",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "About the job Help Graphcore’s ML software stack run accurately, reliably and efficiently on AI accelerators. As a senior software engineer in ML QA, you’ll own testing and benchmarking tools that span frameworks and hardware. Your work will help teams catch regressions early and understand how software changes affect model behaviour.&nbsp;You’ll use open-source models to investigate correctness and performance, from individual operations and subgraphs to full models and multi-node workloads. Mixed precision and quantisation bring practical trade-offs between numerical accuracy and speed.You’ll shape how engineers write and run tests across repositories, and decide where deeper coverage…",
-      "discovered": "2026-12-18",
-      "score": 5,
-      "skills": [
-        "Software Ops"
-      ],
-      "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/senior-software-engineer-ml-qa-london-481497"
     },
     {
       "id": "arbeitnow:senior-qa-engineer-466582",
