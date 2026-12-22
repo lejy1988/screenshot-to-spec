@@ -1,8 +1,48 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-22T10:55:55.563Z",
+  "generatedAt": "2026-12-22T18:33:34.453Z",
   "jobs": [
+    {
+      "id": "jobicy:170504",
+      "title": "(Senior) Java Test Automation Engineer (m/f/d)",
+      "employer": "ecosio",
+      "initials": "E",
+      "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading global provider of indirect tax solutions listed on Nasdaq (VERX). Our brand slogan is Connections That Work as we believe strong connections are central to successful business relationships - both external and internal. At ecosio, we hire individuals from all backgrounds and are committed to creating an inclusive work environment. We are technology lovers, set the highest standards for our solutions, and put innovative ideas first. Job Description You'll connect with the role if…",
+      "discovered": "2026-12-22",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "blue",
+      "applicationUrl": "https://jobicy.com/jobs/170504-senior-java-test-automation-engineer-m-f-d-2"
+    },
+    {
+      "id": "jobicy:170509",
+      "title": "Test Automation Engineer (f/m/d)",
+      "employer": "ecosio",
+      "initials": "E",
+      "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading global provider of indirect tax solutions listed on Nasdaq (VERX). Our brand slogan is Connections That Work as we believe strong connections are central to successful business relationships - both external and internal. At ecosio, we hire individuals from all backgrounds and are committed to creating an inclusive work environment. We are technology lovers, set the highest standards for our solutions, and put innovative ideas first. Job Description You'll connect with the role if…",
+      "discovered": "2026-12-22",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "blue",
+      "applicationUrl": "https://jobicy.com/jobs/170509-test-automation-engineer-f-m-d-2"
+    },
     {
       "id": "jobicy:169831",
       "title": "Kazakh Localization QA Tester / Proofreader",
@@ -100,6 +140,44 @@
       ],
       "tone": "blue",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirruslogic/product-test-engineer-edinburgh-273622"
+    },
+    {
+      "id": "arbeitnow:senior-qa-engineer-london-97943",
+      "title": "Senior QA Engineer",
+      "employer": "Moneybox",
+      "initials": "M",
+      "location": "London",
+      "arrangement": "Office",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "About Moneybox At Moneybox, our mission is to give everyone the means to get more out of life. We're guided by our belief that wealth isn't about the money, it's about the means to more - more freedom, opportunities, possibilities, and peace of mind. Moneybox is an award-winning wealth management platform, helping over one and a half million people build wealth throughout their lives, whether they’re saving and investing, buying their first home, or planning for retirement. Job Brief We are looking for a Senior QA engineer to join our team, who enjoys working in a fast-paced environment. You will be working with a high calibre team to continuously develop new products/features. What you'll…",
+      "discovered": "2026-12-22",
+      "score": 5,
+      "skills": [
+        "Service Engineering"
+      ],
+      "tone": "teal",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/moneybox/senior-qa-engineer-london-97943"
+    },
+    {
+      "id": "arbeitnow:senior-qa-specialist-london-35862",
+      "title": "Senior QA Specialist",
+      "employer": "Sava.health",
+      "initials": "S",
+      "location": "London HQ",
+      "arrangement": "Office",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "About SAVA All the health information we need is within us. Just below the skin. SAVA is redefining the way people interact with their health by developing the most advanced biosensing technology science has to offer, capable of accessing bodily information in a painless, real-time and affordable way. The Role At SAVA, we are rapidly scaling our next-generation biosensor designed to shift healthcare from reactive to preventative. We are looking for a passionate Senior QA Specialist to join our team! As the Senior QA Specialist, you will work closely with our Quality Manager across all quality activities - with a primary focus on implementing and maintaining an effective Quality Management…",
+      "discovered": "2026-12-22",
+      "score": 5,
+      "skills": [
+        "Quality Assurance & Regulatory Affairs"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/savahealth/senior-qa-specialist-london-35862"
     },
     {
       "id": "arbeitnow:senior-qa-engineer-uk-petersfield-440979",
