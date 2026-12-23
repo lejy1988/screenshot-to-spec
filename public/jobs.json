@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-23T16:57:58.156Z",
+  "generatedAt": "2026-12-23T22:26:53.118Z",
   "jobs": [
     {
       "id": "jobicy:170504",
@@ -159,6 +159,25 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/senior-mobile-qa-engineer-edinburgh-354079"
+    },
+    {
+      "id": "arbeitnow:supplier-quality-engineer-london-420926",
+      "title": "Supplier Quality Engineer",
+      "employer": "Isembard",
+      "initials": "I",
+      "location": "London",
+      "arrangement": "Office",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "description": "About Isembard Isembard is rebuilding industrial capacity through a connected network of factories. We bring skilled people, advanced machine tools and our own software, MasonOS, together to make precision components for aerospace, defence, energy and robotics. The role Our parts depend on materials, components and special processes from outside suppliers, and the network can only grow as fast as that supplier base can be trusted. You will develop and maintain a capable, aerospace-ready supplier base across Isembard's network, from qualification and risk assessment to performance monitoring and corrective action. It is a central role working with procurement, supply chain, engineering and…",
+      "discovered": "2026-12-23",
+      "score": 25,
+      "skills": [
+        "Quality and Supply Chain"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/isembard/supplier-quality-engineer-london-420926"
     },
     {
       "id": "arbeitnow:senior-qa-engineer-london-97943",
