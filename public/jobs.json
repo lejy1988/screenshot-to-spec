@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-24T04:17:52.745Z",
+  "generatedAt": "2026-12-24T12:59:31.020Z",
   "jobs": [
     {
       "id": "jobicy:170504",
@@ -140,6 +140,25 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/senior-mobile-qa-engineer-edinburgh-354079"
+    },
+    {
+      "id": "arbeitnow:software-development-engineer-in-test-ii-sdet-ii-bristol-356187",
+      "title": "Software Development Engineer in Test II (SDET II)",
+      "employer": "sonyinteractiveentertainmentglobal",
+      "initials": "S",
+      "location": "Bristol",
+      "arrangement": "Office",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "description": "Why Sony Interactive Entertainment? Sony Interactive Entertainment isn’t just the Best Place to Play — it’s also the Best Place to Work. Sony Interactive Entertainment (SIE) is the company behind the PlayStation brand. As a subsidiary of Sony Group Corporation, we’re part of a proud legacy of innovation and excellence. SIE is a dynamic technology company, delivering cutting-edge hardware and network services to more than 100 million people and an entertainment leader, home to some of the most beloved and recognizable intellectual properties (IP) in the world. Our role at SIE is to create and nurture the experiences under the PlayStation brand, a name synonymous with entertainment excellence…",
+      "discovered": "2026-12-24",
+      "score": 25,
+      "skills": [
+        "Admin (FSEE)"
+      ],
+      "tone": "blue",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/sonyinteractiveentertainmentglobal/software-development-engineer-in-test-ii-sdet-ii-bristol-356187"
     },
     {
       "id": "arbeitnow:supplier-quality-engineer-london-420926",
