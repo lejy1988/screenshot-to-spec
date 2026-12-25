@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-24T23:51:25.334Z",
+  "generatedAt": "2026-12-25T03:58:27.058Z",
   "jobs": [
     {
       "id": "jobicy:170504",
@@ -197,25 +197,6 @@
       ],
       "tone": "teal",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/moneybox/senior-qa-engineer-london-97943"
-    },
-    {
-      "id": "arbeitnow:senior-qa-specialist-london-35862",
-      "title": "Senior QA Specialist",
-      "employer": "Sava.health",
-      "initials": "S",
-      "location": "London HQ",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "About SAVA All the health information we need is within us. Just below the skin. SAVA is redefining the way people interact with their health by developing the most advanced biosensing technology science has to offer, capable of accessing bodily information in a painless, real-time and affordable way. The Role At SAVA, we are rapidly scaling our next-generation biosensor designed to shift healthcare from reactive to preventative. We are looking for a passionate Senior QA Specialist to join our team! As the Senior QA Specialist, you will work closely with our Quality Manager across all quality activities - with a primary focus on implementing and maintaining an effective Quality Management…",
-      "discovered": "2026-12-22",
-      "score": 5,
-      "skills": [
-        "Quality Assurance & Regulatory Affairs"
-      ],
-      "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/savahealth/senior-qa-specialist-london-35862"
     }
   ]
 }
