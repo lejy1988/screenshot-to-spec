@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-25T03:58:27.058Z",
+  "generatedAt": "2026-12-25T11:21:49.810Z",
   "jobs": [
     {
       "id": "jobicy:170504",
@@ -142,6 +142,44 @@
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/senior-mobile-qa-engineer-edinburgh-354079"
     },
     {
+      "id": "arbeitnow:communications-test-engineer-i-milton-keynes-united-kingdom-470593",
+      "title": "Communications Test Engineer I",
+      "employer": "CesiumAstro",
+      "initials": "C",
+      "location": "Milton Keynes, United Kingdom",
+      "arrangement": "Office",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "description": "At CesiumAstro , we are developers and pioneers of out-of-the-box communication systems for satellites, UAVs, launch vehicles, and other space and airborne platforms. We take pride in our dynamic and cross-functional work environment, which allows us to learn, develop, and engage across our organization. If you are looking for hands-on, interactive, and autonomous work, CesiumAstro is the place for you. We are actively seeking passionate, collaborative, energetic, and forward-thinking individuals to join our team. In this position, you will own integration and verification of space-communication systems involving digital and analogue hardware. Key projects will include developing and…",
+      "discovered": "2026-12-25",
+      "score": 25,
+      "skills": [
+        "Engineering"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-i-milton-keynes-united-kingdom-470593"
+    },
+    {
+      "id": "arbeitnow:mobile-penetration-tester-contract-inside-ir35-london-107191",
+      "title": "Mobile Penetration Tester - Contract (Inside IR35)",
+      "employer": "Waracle",
+      "initials": "W",
+      "location": "London, England, United Kingdom",
+      "arrangement": "Office",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "description": "Waracle are looking for a Mobile Penetration Tester on a contract basis for an exciting new role joining our world-class digital technology consultancy, home to a diverse, smart, curious and ambitious community of specialists in technology-driven transformation. We work with ambitious clients to help them solve their biggest business and customer challenges. We help our clients to innovate and create intelligent digital products and services. We thrive on complex challenges and deliver business-critical IT transformation projects, moving seamlessly from strategy, design and delivery to operations. This is a Hybrid role, offering the flexibility to balance your professional and personal…",
+      "discovered": "2026-12-25",
+      "score": 25,
+      "skills": [
+        "Mobile and FullStack"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/mobile-penetration-tester-contract-inside-ir35-london-107191"
+    },
+    {
       "id": "arbeitnow:software-development-engineer-in-test-ii-sdet-ii-bristol-356187",
       "title": "Software Development Engineer in Test II (SDET II)",
       "employer": "sonyinteractiveentertainmentglobal",
@@ -178,25 +216,6 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/isembard/supplier-quality-engineer-london-420926"
-    },
-    {
-      "id": "arbeitnow:senior-qa-engineer-london-97943",
-      "title": "Senior QA Engineer",
-      "employer": "Moneybox",
-      "initials": "M",
-      "location": "London",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "About Moneybox At Moneybox, our mission is to give everyone the means to get more out of life. We're guided by our belief that wealth isn't about the money, it's about the means to more - more freedom, opportunities, possibilities, and peace of mind. Moneybox is an award-winning wealth management platform, helping over one and a half million people build wealth throughout their lives, whether they’re saving and investing, buying their first home, or planning for retirement. Job Brief We are looking for a Senior QA engineer to join our team, who enjoys working in a fast-paced environment. You will be working with a high calibre team to continuously develop new products/features. What you'll…",
-      "discovered": "2026-12-22",
-      "score": 5,
-      "skills": [
-        "Service Engineering"
-      ],
-      "tone": "teal",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/moneybox/senior-qa-engineer-london-97943"
     }
   ]
 }
