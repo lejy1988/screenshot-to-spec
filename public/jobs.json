@@ -1,8 +1,28 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-25T11:21:49.810Z",
+  "generatedAt": "2026-12-25T18:08:22.268Z",
   "jobs": [
+    {
+      "id": "jobicy:171475",
+      "title": "English to Belarusian Review Lead for UI, Marketing & Product Content",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "Argentina, Australia, Austria, Belgium, Brazil, Bulgaria, Canada, China, Costa Rica, Croatia, Czechia, Denmark, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Israel, Italy, Japan, Lithuania, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Poland, Portugal, Romania, Singapore, South Korea, Spain, Sweden, Switzerland, Thailand, Türkiye, UAE, UK, USA, Vietnam",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "About Welo Global Welo Global is a leader in multilingual AI, technology, and content solutions serving over 2,000 clients in 300 languages. The company combines globally scaled multilingual infrastructure, including a network of over 500,000 linguists and domain experts, with advanced NLP, computational linguistics, and best-in-class compliance backed by seven ISO certifications. Welo Global’s five brands—Welocalize (multilingual content and localization services for global enterprises), Park IP (intellectual property and patent translation services for law firms and corporate legal teams), Welo Life Sciences (regulated language and compliance-aligned content solutions for pharmaceutical,…",
+      "discovered": "2026-12-25",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/171475-english-to-belarusian-review-lead-for-ui-marketing-product-content-2"
+    },
     {
       "id": "jobicy:170504",
       "title": "(Senior) Java Test Automation Engineer (m/f/d)",
@@ -42,66 +62,6 @@
       ],
       "tone": "blue",
       "applicationUrl": "https://jobicy.com/jobs/170509-test-automation-engineer-f-m-d-2"
-    },
-    {
-      "id": "jobicy:169831",
-      "title": "Kazakh Localization QA Tester / Proofreader",
-      "employer": "Welo Global",
-      "initials": "WG",
-      "location": "France, Germany, Greece, Ireland, Italy, Romania, Spain, UK",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "salaryCurrency": null,
-      "description": "About Welocalize Welocalize, a Welo Global brand, serves localization teams through AI-enabled multilingual content solutions that enable enterprises to operate and scale globally. Welocalize combines AI, automation, and human expertise to support enterprises in more than 300 languages, enabling accurate, culturally aligned, and compliant multilingual content at scale. Welocalize’s Opal Platform comprises patented technology designed to automate multilingual content and improve workflow performance for enterprises. Opal functions as an agentic system that orchestrates AI, automation, and human expertise to coordinate content workflows across the lifecycle, improving speed, scalability, and…",
-      "discovered": "2026-12-18",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://jobicy.com/jobs/169831-kazakh-localization-qa-tester-proofreader-2"
-    },
-    {
-      "id": "jobicy:169837",
-      "title": "MSR Project - English (United Kingdom) Culture Expert (V2)",
-      "employer": "Welo Global",
-      "initials": "WG",
-      "location": "UK",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": 55,
-      "salaryMax": 62,
-      "salaryCurrency": "USD",
-      "description": "Note : If you have already completed and still active in following Project/Role MSR Project - English (United Kingdom) Culture Expert (Without the V2 tag), Project Lyra English (UK) Culture Expert, English (UK) Quality Control Specialist Project Lyra, please do not apply for this role, concurrent participation in this and the above projects is not allowed. Overview Are you passionate about languages, writing, and quality evaluation? We are launching an exciting language evaluation project and are looking for English-speaking experts to join our team. What you will do: Identify realistic search-related failures where an AI model provides inadequate responses. Create search queries, test…",
-      "discovered": "2026-12-18",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://jobicy.com/jobs/169837-msr-project-english-united-kingdom-culture-expert-v2"
-    },
-    {
-      "id": "jobicy:169839",
-      "title": "MSR Project - English (United Kingdom) Quality Control",
-      "employer": "Welo Global",
-      "initials": "WG",
-      "location": "UK",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": 60,
-      "salaryMax": 68,
-      "salaryCurrency": "USD",
-      "description": "Note : If you have already completed and still active in following Project/Role English (UK) Quality Control Specialist Project Lyra, Project Lyra English (UK) Culture Expert, please do not apply for this role, concurrent participation in this and the above projects is not allowed. Overview Are you passionate about languages, writing, and quality evaluation? We are launching an exciting language evaluation project and are looking for English-speaking experts to join our team. What you will do: Identify realistic search-related failures where an AI model provides inadequate responses. Create search queries, test them, document what went wrong, and write instructions and evaluation criteria…",
-      "discovered": "2026-12-18",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://jobicy.com/jobs/169839-msr-project-english-united-kingdom-quality-control"
     },
     {
       "id": "greenhouse:4517650009",
