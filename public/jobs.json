@@ -1,8 +1,28 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-26T10:48:17.741Z",
+  "generatedAt": "2026-12-26T17:10:54.278Z",
   "jobs": [
+    {
+      "id": "jobicy:171825",
+      "title": "Staff QE, Mobile",
+      "employer": "AlphaSense",
+      "initials": "A",
+      "location": "UK",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "About AlphaSense : AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizations to drive faster, more confident decisions in business and finance. The platform combines domain-specific AI with a vast content universe of over 500 million premium business documents — including equity research, earnings calls, expert interviews, filings, news, and internal proprietary content. Purpose-built for speed, accuracy, and enterprise-grade security, AlphaSense helps teams extract critical insights, uncover market-moving trends, and automate complex workflows with high-quality outputs. With AI solutions like Generative Search,…",
+      "discovered": "2026-12-26",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/171825-staff-qe-mobile-2"
+    },
     {
       "id": "jobicy:171475",
       "title": "English to Belarusian Review Lead for UI, Marketing & Product Content",
