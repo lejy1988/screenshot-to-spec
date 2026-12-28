@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-28T09:05:23.273Z",
+  "generatedAt": "2026-12-28T20:29:36.670Z",
   "jobs": [
     {
       "id": "jobicy:171825",
@@ -103,6 +103,25 @@
       "applicationUrl": "https://job-boards.greenhouse.io/allego/jobs/4517650009"
     },
     {
+      "id": "arbeitnow:staff-product-test-engineer-edinburgh-scotland-447354",
+      "title": "Staff Product Test Engineer",
+      "employer": "Cirrus",
+      "initials": "C",
+      "location": "Edinburgh, Scotland",
+      "arrangement": "Office",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "For over four decades, Cirrus Logic has been propelled by the top engineers in mixed-signal processing. Our rockstar team thrives on solving complex challenges with innovative end-user solutions for the world's top consumer brands. Cirrus Logic is also known for its award-winning culture, built on a foundation of inclusion and fairness, meaningful community engagement, and delivering enjoyable employee experiences at every turn. But we couldn’t do it without our extraordinary workforce – and that’s where you come in. Join our team and help us continue to make Cirrus Logic an exceptional place to grow your career! Cirrus Logic is looking for a skilled Staff Product Test Engineer to…",
+      "discovered": "2026-12-28",
+      "score": 35,
+      "skills": [
+        "Global Operations"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/staff-product-test-engineer-edinburgh-scotland-447354"
+    },
+    {
       "id": "arbeitnow:communications-test-engineer-i-milton-keynes-united-kingdom-470593",
       "title": "Communications Test Engineer I",
       "employer": "CesiumAstro",
@@ -139,25 +158,6 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/mobile-penetration-tester-contract-inside-ir35-london-107191"
-    },
-    {
-      "id": "arbeitnow:software-development-engineer-in-test-ii-sdet-ii-bristol-356187",
-      "title": "Software Development Engineer in Test II (SDET II)",
-      "employer": "sonyinteractiveentertainmentglobal",
-      "initials": "S",
-      "location": "Bristol",
-      "arrangement": "Office",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "description": "Why Sony Interactive Entertainment? Sony Interactive Entertainment isn’t just the Best Place to Play — it’s also the Best Place to Work. Sony Interactive Entertainment (SIE) is the company behind the PlayStation brand. As a subsidiary of Sony Group Corporation, we’re part of a proud legacy of innovation and excellence. SIE is a dynamic technology company, delivering cutting-edge hardware and network services to more than 100 million people and an entertainment leader, home to some of the most beloved and recognizable intellectual properties (IP) in the world. Our role at SIE is to create and nurture the experiences under the PlayStation brand, a name synonymous with entertainment excellence…",
-      "discovered": "2026-12-24",
-      "score": 25,
-      "skills": [
-        "Admin (FSEE)"
-      ],
-      "tone": "blue",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/sonyinteractiveentertainmentglobal/software-development-engineer-in-test-ii-sdet-ii-bristol-356187"
     },
     {
       "id": "arbeitnow:senior-quality-engineer-london-461917",
