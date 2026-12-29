@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-29T04:05:03.512Z",
+  "generatedAt": "2026-12-29T14:18:28.113Z",
   "jobs": [
     {
       "id": "jobicy:171825",
@@ -42,46 +42,6 @@
       ],
       "tone": "violet",
       "applicationUrl": "https://jobicy.com/jobs/171475-english-to-belarusian-review-lead-for-ui-marketing-product-content-2"
-    },
-    {
-      "id": "jobicy:170504",
-      "title": "(Senior) Java Test Automation Engineer (m/f/d)",
-      "employer": "ecosio",
-      "initials": "E",
-      "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "salaryCurrency": null,
-      "description": "ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading global provider of indirect tax solutions listed on Nasdaq (VERX). Our brand slogan is Connections That Work as we believe strong connections are central to successful business relationships - both external and internal. At ecosio, we hire individuals from all backgrounds and are committed to creating an inclusive work environment. We are technology lovers, set the highest standards for our solutions, and put innovative ideas first. Job Description You'll connect with the role if…",
-      "discovered": "2026-12-22",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "blue",
-      "applicationUrl": "https://jobicy.com/jobs/170504-senior-java-test-automation-engineer-m-f-d-2"
-    },
-    {
-      "id": "jobicy:170509",
-      "title": "Test Automation Engineer (f/m/d)",
-      "employer": "ecosio",
-      "initials": "E",
-      "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "salaryCurrency": null,
-      "description": "ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading global provider of indirect tax solutions listed on Nasdaq (VERX). Our brand slogan is Connections That Work as we believe strong connections are central to successful business relationships - both external and internal. At ecosio, we hire individuals from all backgrounds and are committed to creating an inclusive work environment. We are technology lovers, set the highest standards for our solutions, and put innovative ideas first. Job Description You'll connect with the role if…",
-      "discovered": "2026-12-22",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "blue",
-      "applicationUrl": "https://jobicy.com/jobs/170509-test-automation-engineer-f-m-d-2"
     },
     {
       "id": "greenhouse:4517650009",
