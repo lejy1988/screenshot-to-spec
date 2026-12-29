@@ -1,8 +1,28 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-29T14:18:28.113Z",
+  "generatedAt": "2026-12-29T21:58:32.694Z",
   "jobs": [
+    {
+      "id": "jobicy:173203",
+      "title": "English to Bulgarian Review Lead for UI, Marketing & Product Content",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "Argentina, Australia, Austria, Belgium, Brazil, Bulgaria, Canada, China, Costa Rica, Croatia, Czechia, Denmark, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Israel, Italy, Japan, Lithuania, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Poland, Portugal, Romania, Singapore, South Korea, Spain, Sweden, Switzerland, Thailand, Türkiye, UAE, UK, USA, Vietnam",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "About Welo Global Welo Global is a leader in multilingual AI, technology, and content solutions serving over 2,000 clients in 300 languages. The company combines globally scaled multilingual infrastructure, including a network of over 500,000 linguists and domain experts, with advanced NLP, computational linguistics, and best-in-class compliance backed by seven ISO certifications. Welo Global’s five brands—Welocalize (multilingual content and localization services for global enterprises), Park IP (intellectual property and patent translation services for law firms and corporate legal teams), Welo Life Sciences (regulated language and compliance-aligned content solutions for pharmaceutical,…",
+      "discovered": "2026-12-29",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/173203-english-to-bulgarian-review-lead-for-ui-marketing-product-content"
+    },
     {
       "id": "jobicy:171825",
       "title": "Staff QE, Mobile",
