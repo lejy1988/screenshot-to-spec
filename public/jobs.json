@@ -1,8 +1,28 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-30T02:29:02.320Z",
+  "generatedAt": "2026-12-30T11:27:46.212Z",
   "jobs": [
+    {
+      "id": "jobicy:173413",
+      "title": "English to Serbian (Cyrillic) Review Lead for UI, Marketing & Product Content",
+      "employer": "Welo Global",
+      "initials": "WG",
+      "location": "Argentina, Australia, Austria, Belgium, Brazil, Bulgaria, Canada, China, Costa Rica, Croatia, Czechia, Denmark, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Israel, Italy, Japan, Lithuania, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Poland, Portugal, Romania, Singapore, South Korea, Spain, Sweden, Switzerland, Thailand, Türkiye, UAE, UK, USA, Vietnam",
+      "arrangement": "Remote",
+      "level": "Mid-level",
+      "salary": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "description": "About Welo Global Welo Global is a leader in multilingual AI, technology, and content solutions serving over 2,000 clients in 300 languages. The company combines globally scaled multilingual infrastructure, including a network of over 500,000 linguists and domain experts, with advanced NLP, computational linguistics, and best-in-class compliance backed by seven ISO certifications. Welo Global’s five brands—Welocalize (multilingual content and localization services for global enterprises), Park IP (intellectual property and patent translation services for law firms and corporate legal teams), Welo Life Sciences (regulated language and compliance-aligned content solutions for pharmaceutical,…",
+      "discovered": "2026-12-30",
+      "score": 80,
+      "skills": [
+        "QA & Testing"
+      ],
+      "tone": "violet",
+      "applicationUrl": "https://jobicy.com/jobs/173413-english-to-serbian-cyrillic-review-lead-for-ui-marketing-product-content"
+    },
     {
       "id": "jobicy:173203",
       "title": "English to Bulgarian Review Lead for UI, Marketing & Product Content",
@@ -44,26 +64,6 @@
       "applicationUrl": "https://jobicy.com/jobs/171825-staff-qe-mobile-2"
     },
     {
-      "id": "jobicy:171475",
-      "title": "English to Belarusian Review Lead for UI, Marketing & Product Content",
-      "employer": "Welo Global",
-      "initials": "WG",
-      "location": "Argentina, Australia, Austria, Belgium, Brazil, Bulgaria, Canada, China, Costa Rica, Croatia, Czechia, Denmark, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Israel, Italy, Japan, Lithuania, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Poland, Portugal, Romania, Singapore, South Korea, Spain, Sweden, Switzerland, Thailand, Türkiye, UAE, UK, USA, Vietnam",
-      "arrangement": "Remote",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "salaryCurrency": null,
-      "description": "About Welo Global Welo Global is a leader in multilingual AI, technology, and content solutions serving over 2,000 clients in 300 languages. The company combines globally scaled multilingual infrastructure, including a network of over 500,000 linguists and domain experts, with advanced NLP, computational linguistics, and best-in-class compliance backed by seven ISO certifications. Welo Global’s five brands—Welocalize (multilingual content and localization services for global enterprises), Park IP (intellectual property and patent translation services for law firms and corporate legal teams), Welo Life Sciences (regulated language and compliance-aligned content solutions for pharmaceutical,…",
-      "discovered": "2026-12-25",
-      "score": 80,
-      "skills": [
-        "QA & Testing"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://jobicy.com/jobs/171475-english-to-belarusian-review-lead-for-ui-marketing-product-content-2"
-    },
-    {
       "id": "greenhouse:4517650009",
       "title": "QA Engineer",
       "employer": "Allego",
@@ -102,23 +102,23 @@
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/staff-product-test-engineer-edinburgh-scotland-447354"
     },
     {
-      "id": "arbeitnow:mobile-penetration-tester-contract-inside-ir35-london-107191",
-      "title": "Mobile Penetration Tester - Contract (Inside IR35)",
-      "employer": "Waracle",
-      "initials": "W",
-      "location": "London, England, United Kingdom",
+      "id": "arbeitnow:communications-test-engineer-ii-milton-keynes-united-kingdom-493037",
+      "title": "Communications Test Engineer II",
+      "employer": "CesiumAstro",
+      "initials": "C",
+      "location": "Milton Keynes, United Kingdom",
       "arrangement": "Office",
       "level": "Mid-level",
       "salary": null,
       "salaryMax": null,
-      "description": "Waracle are looking for a Mobile Penetration Tester on a contract basis for an exciting new role joining our world-class digital technology consultancy, home to a diverse, smart, curious and ambitious community of specialists in technology-driven transformation. We work with ambitious clients to help them solve their biggest business and customer challenges. We help our clients to innovate and create intelligent digital products and services. We thrive on complex challenges and deliver business-critical IT transformation projects, moving seamlessly from strategy, design and delivery to operations. This is a Hybrid role, offering the flexibility to balance your professional and personal…",
-      "discovered": "2026-12-25",
+      "description": "At CesiumAstro , we are developers and pioneers of out-of-the-box communication systems for satellites, UAVs, launch vehicles, and other space and airborne platforms. We take pride in our dynamic and cross-functional work environment, which allows us to learn, develop, and engage across our organization. If you are looking for hands-on, interactive, and autonomous work, CesiumAstro is the place for you. We are actively seeking passionate, collaborative, energetic, and forward-thinking individuals to join our team. In this position, you will own integration and verification of space-communication systems involving digital and analogue hardware. Key projects will include developing and…",
+      "discovered": "2026-12-30",
       "score": 25,
       "skills": [
-        "Mobile and FullStack"
+        "Engineering"
       ],
       "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/waracle/mobile-penetration-tester-contract-inside-ir35-london-107191"
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-ii-milton-keynes-united-kingdom-493037"
     },
     {
       "id": "arbeitnow:senior-quality-engineer-london-461917",
