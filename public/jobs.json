@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-29T21:58:32.694Z",
+  "generatedAt": "2026-12-30T02:29:02.320Z",
   "jobs": [
     {
       "id": "jobicy:173203",
@@ -100,25 +100,6 @@
       ],
       "tone": "violet",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/staff-product-test-engineer-edinburgh-scotland-447354"
-    },
-    {
-      "id": "arbeitnow:communications-test-engineer-i-milton-keynes-united-kingdom-470593",
-      "title": "Communications Test Engineer I",
-      "employer": "CesiumAstro",
-      "initials": "C",
-      "location": "Milton Keynes, United Kingdom",
-      "arrangement": "Office",
-      "level": "Mid-level",
-      "salary": null,
-      "salaryMax": null,
-      "description": "At CesiumAstro , we are developers and pioneers of out-of-the-box communication systems for satellites, UAVs, launch vehicles, and other space and airborne platforms. We take pride in our dynamic and cross-functional work environment, which allows us to learn, develop, and engage across our organization. If you are looking for hands-on, interactive, and autonomous work, CesiumAstro is the place for you. We are actively seeking passionate, collaborative, energetic, and forward-thinking individuals to join our team. In this position, you will own integration and verification of space-communication systems involving digital and analogue hardware. Key projects will include developing and…",
-      "discovered": "2026-12-25",
-      "score": 25,
-      "skills": [
-        "Engineering"
-      ],
-      "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-i-milton-keynes-united-kingdom-470593"
     },
     {
       "id": "arbeitnow:mobile-penetration-tester-contract-inside-ir35-london-107191",
