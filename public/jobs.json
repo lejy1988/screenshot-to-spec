@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2026-12-31T08:50:14.771Z",
+  "generatedAt": "2026-12-31T17:38:20.251Z",
   "jobs": [
     {
       "id": "jobicy:173413",
@@ -119,25 +119,6 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-ii-milton-keynes-united-kingdom-493037"
-    },
-    {
-      "id": "arbeitnow:senior-quality-engineer-london-461917",
-      "title": "Senior Quality Engineer",
-      "employer": "Hypersonica",
-      "initials": "H",
-      "location": "London",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "Help Build Europe's Hypersonic Capability At Hypersonica , we’re redefining what’s possible in European defence technology. We exist to deliver speed, resilience, and technological independence at a pace that sets a new standard. We are a small, elite team working on problems that matter, and solving them fast. By joining Hypersonica , you’re not stepping into a predefined role. You’re joining a talent dense environment where every individual shapes the direction of the company. Our philosophy is to hire a small number of exceptional people with broad, deep technical capability, strong judgement, and the ability to operate autonomously. We hire for talent, not rigid boxes. This role…",
-      "discovered": "2026-12-27",
-      "score": 5,
-      "skills": [
-        "Engineering"
-      ],
-      "tone": "teal",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/hypersonica/senior-quality-engineer-london-461917"
     }
   ]
 }
