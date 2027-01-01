@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2027-01-01T04:46:51.842Z",
+  "generatedAt": "2027-01-01T14:15:19.034Z",
   "jobs": [
     {
       "id": "jobicy:173413",
@@ -83,25 +83,6 @@
       "applicationUrl": "https://job-boards.greenhouse.io/allego/jobs/4517650009"
     },
     {
-      "id": "arbeitnow:staff-product-test-engineer-edinburgh-scotland-447354",
-      "title": "Staff Product Test Engineer",
-      "employer": "Cirrus",
-      "initials": "C",
-      "location": "Edinburgh, Scotland",
-      "arrangement": "Office",
-      "level": "Senior",
-      "salary": null,
-      "salaryMax": null,
-      "description": "For over four decades, Cirrus Logic has been propelled by the top engineers in mixed-signal processing. Our rockstar team thrives on solving complex challenges with innovative end-user solutions for the world's top consumer brands. Cirrus Logic is also known for its award-winning culture, built on a foundation of inclusion and fairness, meaningful community engagement, and delivering enjoyable employee experiences at every turn. But we couldn’t do it without our extraordinary workforce – and that’s where you come in. Join our team and help us continue to make Cirrus Logic an exceptional place to grow your career! Cirrus Logic is looking for a skilled Staff Product Test Engineer to…",
-      "discovered": "2026-12-28",
-      "score": 35,
-      "skills": [
-        "Global Operations"
-      ],
-      "tone": "violet",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cirrus/staff-product-test-engineer-edinburgh-scotland-447354"
-    },
-    {
       "id": "arbeitnow:communications-test-engineer-ii-milton-keynes-united-kingdom-493037",
       "title": "Communications Test Engineer II",
       "employer": "CesiumAstro",
@@ -119,6 +100,25 @@
       ],
       "tone": "amber",
       "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-ii-milton-keynes-united-kingdom-493037"
+    },
+    {
+      "id": "arbeitnow:senior-board-test-engineer-bristol-433291",
+      "title": "Senior Board Test Engineer",
+      "employer": "Graphcore",
+      "initials": "G",
+      "location": "Bristol",
+      "arrangement": "Office",
+      "level": "Senior",
+      "salary": null,
+      "salaryMax": null,
+      "description": "About the job Turn board design insight into reliable tests that detect manufacturing defects in Graphcore’s hardware. As a Senior Board Test Engineer in Bristol, you’ll develop manufacturing tests for Graphcore’s advanced electronic products. You’ll focus on printed circuit board assemblies and the faults that affect their operation. Your work will help improve defect coverage across the test and inspection tools used by contract electronics manufacturers. You’ll help the team detect and manage hardware faults arising during manufacturing and product use. You’ll analyse PCB designs for testability and manufacturing risks, then develop boundary scan and embedded functional tests. You’ll…",
+      "discovered": "2027-01-01",
+      "score": 5,
+      "skills": [
+        "PTD"
+      ],
+      "tone": "amber",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/senior-board-test-engineer-bristol-433291"
     }
   ]
 }
