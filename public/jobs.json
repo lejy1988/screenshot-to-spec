@@ -1,7 +1,7 @@
 {
   "source": "Arbeitnow UK + Jobicy QA + Allego",
   "sourceUrl": "https://www.arbeitnow.co.uk/",
-  "generatedAt": "2027-01-02T02:21:26.428Z",
+  "generatedAt": "2027-01-02T10:59:25.322Z",
   "jobs": [
     {
       "id": "jobicy:173413",
@@ -83,23 +83,23 @@
       "applicationUrl": "https://job-boards.greenhouse.io/allego/jobs/4517650009"
     },
     {
-      "id": "arbeitnow:communications-test-engineer-ii-milton-keynes-united-kingdom-493037",
-      "title": "Communications Test Engineer II",
-      "employer": "CesiumAstro",
+      "id": "arbeitnow:senior-software-development-engineer-in-test-sdet-387756",
+      "title": "Senior Software Development Engineer in Test (SDET)",
+      "employer": "capco",
       "initials": "C",
-      "location": "Milton Keynes, United Kingdom",
+      "location": "United Kingdom",
       "arrangement": "Office",
-      "level": "Mid-level",
+      "level": "Senior",
       "salary": null,
       "salaryMax": null,
-      "description": "At CesiumAstro , we are developers and pioneers of out-of-the-box communication systems for satellites, UAVs, launch vehicles, and other space and airborne platforms. We take pride in our dynamic and cross-functional work environment, which allows us to learn, develop, and engage across our organization. If you are looking for hands-on, interactive, and autonomous work, CesiumAstro is the place for you. We are actively seeking passionate, collaborative, energetic, and forward-thinking individuals to join our team. In this position, you will own integration and verification of space-communication systems involving digital and analogue hardware. Key projects will include developing and…",
-      "discovered": "2026-12-30",
-      "score": 25,
+      "description": "Senior Software Development Engineer in Test (SDET) Location: London (Hybrid) | Practice Area: Technology &amp; Engineering | Type: Permanent Advance your testing career while shaping digital finance with automation The Role Capco is growing our Engineering team and we're looking for experienced SDETs with a passion for delivering innovative solutions in financial services. If you enjoy solving complex problems, working with cloud-native technologies, and collaborating in agile teams, we'd love to hear from you. As a Senior Software Development Engineer in Test (SDET) at Capco, you'll contribute to high-impact, client-facing projects that shape the future of financial services. You'll work…",
+      "discovered": "2027-01-02",
+      "score": 5,
       "skills": [
-        "Engineering"
+        "Tech & Engineering"
       ],
-      "tone": "amber",
-      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/cesiumastro/communications-test-engineer-ii-milton-keynes-united-kingdom-493037"
+      "tone": "blue",
+      "applicationUrl": "https://www.arbeitnow.co.uk/jobs/companies/capco/senior-software-development-engineer-in-test-sdet-387756"
     },
     {
       "id": "arbeitnow:senior-board-test-engineer-bristol-433291",
